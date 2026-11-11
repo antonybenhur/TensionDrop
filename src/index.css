@@ -1,0 +1,212 @@
+@import "@fontsource-variable/dm-sans";
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  font-family: var(--sans);
+  color: #eaece3;
+  background: #151a17;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --bg: #151a17;
+  --sidebar: #111612;
+  --surface: #1d251f;
+  --surface-high: #263026;
+  --line: #2c352d;
+  --text: #eaece3;
+  --muted: #a0aaa0;
+  --subtle: #758273;
+  --accent: #c0d6a2;
+  --accent-dark: #273521;
+  --sans: "DM Sans Variable", sans-serif;
+  --display: var(--sans);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --scrollbar-track: var(--bg);
+  --scrollbar-thumb: #65795a;
+  --scrollbar-thumb-hover: #91aa76;
+}
+* {
+  box-sizing: border-box;
+}
+/* One scrollbar treatment for pages, navigation, dialogs and text areas.
+   Chromium/WebView2 uses the rounded skin; Firefox uses native thin controls. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  min-width: 36px;
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+:root[data-high-contrast="true"] {
+  --scrollbar-thumb: var(--accent);
+  --scrollbar-thumb-hover: var(--text);
+}
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: var(--accent);
+  }
+}
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: Canvas;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-color: Canvas;
+    background: CanvasText;
+  }
+}
+body {
+  margin: 0;
+  min-width: 360px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button {
+  color: inherit;
+  border: 0;
+  background: none;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea,
+a {
+  outline-offset: 5px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+button {
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    opacity 0.18s var(--ease);
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+::selection {
+  background: #c0d6a23d;
+  color: #edf4e4;
+}
+svg {
+  flex-shrink: 0;
+}
+input,
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #151c17;
+  color: var(--text);
+}
+input {
+  min-width: 0;
+  padding: 12px 14px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #829080;
+}
+select {
+  padding: 8px 12px;
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+button .push-right {
+  margin-left: auto;
+}
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

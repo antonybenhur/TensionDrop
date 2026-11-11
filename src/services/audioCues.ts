@@ -1,0 +1,3 @@
+let audio:AudioContext|null=null;
+export function unlockCues(){try{audio??=new AudioContext();void audio.resume();}catch{/* Optional audio is never required. */}}
+export function playCue(){try{if(!audio||audio.state!=="running")return;const tone=audio.createOscillator(),gain=audio.createGain();tone.frequency.value=440;gain.gain.setValueAtTime(0,audio.currentTime);gain.gain.linearRampToValueAtTime(.08,audio.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.55);tone.connect(gain);gain.connect(audio.destination);tone.start();tone.stop(audio.currentTime+.6);tone.onended=()=>{tone.disconnect();gain.disconnect();};}catch{/* Text/visual controls remain available. */}}

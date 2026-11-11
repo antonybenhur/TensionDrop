@@ -1,0 +1,1610 @@
+.eye-library-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 240px;
+  margin: 0 0 26px;
+  isolation: isolate;
+}
+.eye-library-intro > div {
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+.eye-library-intro h1 {
+  font-size: clamp(32px, 3.2vw, 44px);
+  margin: 13px 0 16px;
+}
+.eye-library-intro > div > p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #afbea2;
+  max-width: 500px;
+}
+.eye-library-hero-sketch {
+  width: 270px;
+  height: 240px;
+  object-fit: contain;
+  opacity: 0.86;
+  filter: saturate(0.58);
+  flex-shrink: 0;
+}
+.eye-library-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 19px;
+  margin-top: 22px;
+  color: #afc398;
+  font-size: 11px;
+}
+.eye-library-counts > span + span:before {
+  content: "·";
+  margin-right: 17px;
+  color: #758a64;
+}
+.eye-rhythm-settings {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px 0;
+  border-block: 1px solid #3d4c33;
+  margin-bottom: 30px;
+}
+.eye-rhythm-current {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-right: auto;
+}
+.eye-rhythm-current .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1px;
+  gap: 6px;
+}
+.eye-rhythm-current > strong {
+  font-size: 18px;
+  font-weight: 450;
+  color: #e0e9d5;
+  letter-spacing: -0.3px;
+}
+.eye-rhythm-current > span:last-child {
+  font-size: 11px;
+  color: #a5b695;
+}
+.eye-tuning {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.eye-tuning label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #b9cba6;
+  font-size: 11px;
+  position: relative;
+}
+.eye-tuning label > svg {
+  position: absolute;
+  top: -1px;
+  right: 0;
+}
+.eye-tuning select {
+  font-size: 11px;
+  min-width: 150px;
+  background: #20291e;
+  border-color: #46583a;
+  padding: 9px 12px;
+  min-height: 38px;
+}
+.eye-rhythm-settings > .button {
+  font-size: 12px;
+}
+.eye-library-filters {
+  margin-bottom: 15px;
+}
+.eye-group-tabs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+}
+.eye-group-tabs button {
+  padding: 10px 13px;
+  font-size: 12px;
+  color: #afc09b;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  min-height: 38px;
+}
+.eye-group-tabs button:hover {
+  background: #283522;
+}
+.eye-group-tabs button.active {
+  background: #34452b;
+  color: #dfebcf;
+  border-color: #536943;
+}
+.eye-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #34432b;
+}
+.eye-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 360px;
+  color: #a8bd92;
+}
+.eye-search > svg {
+  position: absolute;
+  left: 13px;
+  pointer-events: none;
+}
+.eye-search input {
+  width: 100%;
+  font-size: 12px;
+  padding: 11px 12px 11px 38px;
+  border-color: #3b4c31;
+  background: #192219;
+}
+.eye-search-row > select {
+  font-size: 11px;
+  min-height: 39px;
+  background: #192219;
+  border-color: #3b4c31;
+}
+.eye-result-count {
+  font-size: 11px;
+  color: #9fb58b;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.eye-exercise-list {
+  display: flex;
+  flex-direction: column;
+}
+.eye-exercise-row {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-height: 132px;
+  padding: 18px 8px 18px 0;
+  border-bottom: 1px solid #34412c;
+  transition: background 0.2s;
+}
+.eye-exercise-row:hover {
+  background: #1c271a;
+}
+.eye-exercise-preview {
+  width: 140px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  background: #202d1d;
+  border: 1px solid #3c4c30;
+  border-radius: 7px;
+  color: #bbd49e;
+}
+.eye-exercise-preview .exercise-sketch {
+  object-fit: contain;
+  width: 130px;
+  height: 122px;
+  align-self: start;
+  margin-top: 3px;
+  filter: saturate(0.55);
+  opacity: 0.9;
+}
+.exercise-path-preview {
+  width: 128px;
+  height: 78px;
+  opacity: 0.85;
+}
+.exercise-symbol {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #b5cc9b;
+}
+.exercise-symbol > span {
+  font-family: var(--display);
+  font-size: 37px;
+  text-align: center;
+  line-height: 1;
+}
+.exercise-symbol > span > span {
+  display: block;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 9px;
+  margin-top: 9px;
+  letter-spacing: 1px;
+}
+.eye-exercise-copy {
+  min-width: 0;
+  flex: 1;
+}
+.eye-exercise-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+  color: #a2b98c;
+}
+.eye-exercise-copy h2 {
+  font-size: 19px;
+  font-weight: 450;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  color: #e2ebd7;
+}
+.eye-exercise-copy > p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #adbd9e;
+  margin-top: 7px;
+}
+.eye-exercise-duration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  color: #9fb88b;
+  font-size: 10px;
+  margin-top: 9px;
+}
+.eye-exercise-duration > span {
+  color: #7f966d;
+  padding-inline: 3px;
+}
+.clinician-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #c4bda0;
+  border: 1px solid #5f5c42;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 8px;
+  letter-spacing: 0.4px;
+}
+.eye-exercise-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.exercise-start {
+  font-size: 11px;
+  min-width: 100px;
+  justify-content: space-between;
+  padding: 11px 13px;
+}
+.eye-favourite {
+  width: 35px;
+  height: 35px;
+  color: #a8be90;
+}
+.eye-favourite[aria-pressed="true"] {
+  color: #d9eac1;
+  background: #34472b;
+  border-radius: 50%;
+}
+.eye-empty {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  color: #aabd98;
+}
+.eye-empty h2 {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 450;
+  color: #d6e5c4;
+}
+.eye-empty p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.eye-library-notes {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 30px 0 14px;
+}
+.eye-library-notes > div {
+  display: flex;
+  gap: 12px;
+  color: #9cb48a;
+  max-width: 700px;
+}
+.eye-library-notes svg {
+  margin-top: 3px;
+}
+.eye-library-notes p {
+  font-size: 11px;
+  line-height: 1.9;
+}
+.eye-library-notes > a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c1d4aa;
+  font-size: 11px;
+  white-space: nowrap;
+  min-height: 28px;
+}
+.eye-library-notes > a:hover {
+  color: #e8f0df;
+}
+.eye-session-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.eye-session-top-actions > .text-button {
+  font-size: 11px;
+  min-height: 34px;
+}
+.eye-exercise-session .session-top {
+  position: relative;
+  z-index: 3;
+}
+.eye-exercise-session.session--eyes .session-inner > p {
+  left: 230px;
+  right: 240px;
+}
+.eye-canvas-settings {
+  position: absolute;
+  top: 74px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 2;
+}
+.eye-canvas-settings label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #a9c196;
+}
+.eye-canvas-settings select {
+  font-size: 10px;
+  padding: 5px 7px;
+  min-height: 28px;
+  border-color: #536d40;
+  background: #1c2b1a;
+}
+.eye-guide-session .eye-session-inner {
+  width: min(1100px, 100%);
+  min-height: 0;
+  padding: 30px 0 12px;
+}
+.eye-guide-session .eye-session-inner > h2 {
+  font-size: 42px;
+}
+.eye-guide-session .eye-session-inner > p {
+  max-width: 660px;
+}
+.eye-guide-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 940px;
+  text-align: left;
+  margin: 34px 0 25px;
+  min-height: 320px;
+}
+.eye-session-sketch {
+  width: 300px;
+  height: 310px;
+  object-fit: contain;
+  filter: saturate(0.55);
+  opacity: 0.92;
+  flex-shrink: 0;
+}
+.eye-guide-instructions {
+  max-width: 490px;
+  flex: 1;
+  min-width: 0;
+}
+.eye-guide-instructions .eyebrow {
+  font-size: 9px;
+  line-height: 1.7;
+  color: #b1c69d;
+  margin-bottom: 16px;
+}
+.eye-guide-instructions h3 {
+  font-family: var(--display);
+  font-size: 35px;
+  line-height: 1.25;
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  color: #e0ecd2;
+}
+.eye-guide-instructions p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #bed0ab;
+  margin-top: 18px;
+}
+.eye-guide-instructions .eye-guide-note {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #a8be94;
+  margin-top: 18px;
+}
+.eye-guide-instructions > .button {
+  margin-top: 24px;
+  font-size: 12px;
+}
+.eye-guide-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+.eye-guide-navigation .button {
+  font-size: 11px;
+}
+.eye-guide-emblem {
+  width: 200px;
+  height: 200px;
+  border: 1px solid #77975b47;
+  box-shadow: 0 0 0 25px #91ac7007;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #c2dba8;
+  flex-shrink: 0;
+  margin: 20px;
+}
+.blink-emblem > svg {
+  animation: gentle-blink 8s infinite;
+}
+.eye-before-start {
+  font-size: 12px;
+  color: #a6bf91;
+  line-height: 1.8;
+}
+.eye-session-comfort-note {
+  font-size: 10px !important;
+  color: #9fb58d !important;
+  line-height: 1.8 !important;
+  max-width: 700px !important;
+  margin-top: 20px !important;
+}
+.eye-guide-session .session-timer > small {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  display: block;
+  text-align: center;
+  margin-top: 7px;
+}
+.eye-guide-session .session-controls .button {
+  font-size: 12px;
+}
+.eye-guide-session .session-controls .text-button {
+  font-size: 12px;
+}
+.eye-guide-session .session-progress {
+  margin-top: 23px;
+}
+.eye-current-instruction {
+  min-height: 180px;
+}
+.eye-exercise-session .session-complete {
+  margin-block: 40px;
+}
+.eye-exercise-session .session-controls {
+  position: relative;
+  z-index: 2;
+}
+.eye-exercise-session.session--eyes .session-controls {
+  position: absolute;
+}
+.eye-guide-emblem > svg {
+  width: 70px;
+  height: 70px;
+}
+.eye-guide-session .session-inner > .eye-session-comfort-note {
+  margin-inline: auto;
+}
+.eye-library .eye-library-intro > .eye-library-hero-sketch {
+  mix-blend-mode: normal;
+}
+@keyframes gentle-blink {
+  0%,
+  22%,
+  100% {
+    transform: scaleY(1);
+  }
+  2%,
+  16% {
+    transform: scaleY(0.12);
+  }
+}
+@media (max-width: 1200px) {
+  .eye-library-intro {
+    min-height: 220px;
+  }
+  .eye-library-hero-sketch {
+    width: 225px;
+    height: 215px;
+  }
+  .eye-library-intro > div > p {
+    font-size: 13px;
+    max-width: 420px;
+  }
+  .eye-library-counts {
+    font-size: 10px;
+    gap: 8px 12px;
+  }
+  .eye-library-counts > span + span:before {
+    margin-right: 10px;
+  }
+  .eye-rhythm-settings {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .eye-rhythm-current {
+    min-width: 180px;
+  }
+  .eye-tuning {
+    gap: 13px;
+  }
+  .eye-tuning select {
+    min-width: 135px;
+    font-size: 10px;
+  }
+  .eye-rhythm-settings > .button {
+    font-size: 10px;
+  }
+  .eye-exercise-row {
+    gap: 19px;
+  }
+  .eye-exercise-preview {
+    width: 120px;
+    height: 88px;
+  }
+  .eye-exercise-preview .exercise-sketch {
+    width: 117px;
+    height: 115px;
+  }
+  .exercise-path-preview {
+    width: 112px;
+    height: 73px;
+  }
+  .eye-exercise-copy h2 {
+    font-size: 17px;
+  }
+  .eye-exercise-copy > p {
+    font-size: 11px;
+  }
+  .eye-exercise-actions {
+    gap: 7px;
+  }
+  .eye-library-notes {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .eye-guide-content {
+    gap: 30px;
+  }
+  .eye-session-sketch {
+    width: 255px;
+    height: 280px;
+  }
+  .eye-guide-instructions h3 {
+    font-size: 31px;
+  }
+  .eye-guide-instructions p {
+    font-size: 13px;
+  }
+  .eye-session-top-actions {
+    gap: 13px;
+  }
+}
+@media (max-width: 980px) {
+  .eye-library-intro {
+    min-height: 205px;
+    gap: 8px;
+  }
+  .eye-library-intro h1 {
+    font-size: 34px;
+    max-width: 400px;
+  }
+  .eye-library-hero-sketch {
+    width: 185px;
+    height: 200px;
+  }
+  .eye-library-counts {
+    font-size: 9px;
+    gap: 9px;
+  }
+  .eye-library-counts > span + span:before {
+    margin-right: 9px;
+  }
+  .eye-rhythm-settings {
+    gap: 22px;
+  }
+  .eye-rhythm-current {
+    flex: 1;
+  }
+  .eye-rhythm-settings > .button {
+    margin-left: auto;
+  }
+  .eye-tuning {
+    order: 3;
+    width: 100%;
+  }
+  .eye-tuning label {
+    flex: 1;
+  }
+  .eye-tuning select {
+    width: 100%;
+  }
+  .eye-exercise-row {
+    gap: 15px;
+  }
+  .eye-exercise-preview {
+    width: 100px;
+    height: 84px;
+  }
+  .exercise-path-preview {
+    width: 94px;
+    height: 70px;
+  }
+  .eye-exercise-preview .exercise-sketch {
+    width: 103px;
+    height: 104px;
+  }
+  .eye-exercise-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .eye-exercise-copy h2 {
+    font-size: 16px;
+  }
+  .eye-exercise-copy > p {
+    font-size: 11px;
+  }
+  .exercise-start {
+    min-width: 89px;
+    padding: 10px;
+    font-size: 10px;
+  }
+  .eye-exercise-meta {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+  .eye-exercise-duration {
+    font-size: 9px;
+  }
+  .eye-search-row {
+    flex-wrap: wrap;
+  }
+  .eye-search {
+    max-width: none;
+  }
+  .eye-guide-content {
+    gap: 25px;
+  }
+  .eye-session-sketch {
+    width: 230px;
+    height: 260px;
+  }
+  .eye-guide-instructions h3 {
+    font-size: 29px;
+  }
+  .eye-guide-instructions p {
+    font-size: 13px;
+  }
+  .eye-guide-emblem {
+    width: 150px;
+    height: 150px;
+    margin: 10px;
+  }
+  .eye-canvas-settings {
+    right: 24px;
+  }
+  .eye-exercise-session.session--eyes .session-inner > p {
+    font-size: 11px;
+    left: 195px;
+    right: 200px;
+  }
+  .eye-session-top-actions > .text-button {
+    font-size: 10px;
+  }
+}
+@media (max-width: 720px) {
+  .eye-library-intro {
+    display: block;
+    min-height: 0;
+    padding: 0 0 12px;
+    margin-bottom: 12px;
+  }
+  .eye-library-intro h1 {
+    font-size: 36px;
+    max-width: 320px;
+    line-height: 1.2;
+  }
+  .eye-library-intro > div > p {
+    font-size: 14px;
+    max-width: 340px;
+  }
+  .eye-library-hero-sketch {
+    position: relative;
+    display: block;
+    margin: 15px auto 0;
+    width: 240px;
+    height: 200px;
+  }
+  .eye-library-counts {
+    gap: 9px 12px;
+    font-size: 11px;
+    line-height: 1.8;
+    max-width: 350px;
+  }
+  .eye-library-counts > span + span:before {
+    display: none;
+  }
+  .eye-library-counts > span {
+    padding-right: 10px;
+    border-right: 1px solid #4d643d;
+  }
+  .eye-library-counts > span:last-child {
+    border: 0;
+  }
+  .eye-rhythm-settings {
+    padding: 22px 0;
+    gap: 18px;
+  }
+  .eye-rhythm-current .eyebrow {
+    font-size: 9px;
+  }
+  .eye-rhythm-current > strong {
+    font-size: 19px;
+  }
+  .eye-rhythm-current > span:last-child {
+    font-size: 11px;
+  }
+  .eye-rhythm-settings > .button {
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .eye-tuning {
+    gap: 12px;
+  }
+  .eye-tuning label {
+    font-size: 11px;
+    min-width: 0;
+  }
+  .eye-tuning select {
+    font-size: 11px;
+    min-height: 44px;
+    padding: 9px 8px;
+    min-width: 0;
+  }
+  .eye-group-tabs {
+    gap: 6px;
+    padding-bottom: 18px;
+  }
+  .eye-group-tabs button {
+    font-size: 11px;
+    padding: 10px 11px;
+    min-height: 42px;
+  }
+  .eye-search {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: none;
+  }
+  .eye-search input {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .eye-search-row {
+    gap: 12px;
+  }
+  .eye-search-row > select {
+    font-size: 12px;
+    min-height: 42px;
+    flex: 1;
+  }
+  .eye-result-count {
+    font-size: 11px;
+  }
+  .eye-exercise-row {
+    position: relative;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 22px 0;
+    min-height: 145px;
+  }
+  .eye-exercise-preview {
+    width: 83px;
+    height: 85px;
+    margin-top: 3px;
+  }
+  .eye-exercise-preview .exercise-sketch {
+    width: 88px;
+    height: 103px;
+  }
+  .exercise-path-preview {
+    width: 77px;
+    height: 70px;
+  }
+  .eye-exercise-copy {
+    padding-right: 0;
+  }
+  .eye-exercise-copy h2 {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .eye-exercise-copy > p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 7px;
+  }
+  .eye-exercise-meta {
+    font-size: 8px;
+    line-height: 1.8;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .clinician-tag {
+    font-size: 8px;
+  }
+  .eye-exercise-duration {
+    font-size: 10px;
+    gap: 5px;
+    line-height: 1.7;
+    margin-top: 8px;
+  }
+  .eye-exercise-actions {
+    position: static;
+    flex-direction: row;
+    gap: 10px;
+    align-self: flex-end;
+    margin-left: 98px;
+    margin-top: 12px;
+    width: calc(100% - 98px);
+  }
+  .eye-exercise-row {
+    flex-wrap: wrap;
+    column-gap: 15px;
+    row-gap: 0;
+  }
+  .eye-exercise-copy {
+    width: calc(100% - 98px);
+    flex: initial;
+  }
+  .exercise-start {
+    font-size: 12px;
+    min-height: 44px;
+    padding: 11px 13px;
+    min-width: 102px;
+  }
+  .eye-favourite {
+    width: 44px;
+    height: 44px;
+  }
+  .eye-exercise-actions .eye-favourite {
+    order: 2;
+  }
+  .eye-library-notes p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .eye-library-notes > a {
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .eye-library-notes {
+    padding-top: 25px;
+  }
+  .eye-session-top-actions {
+    gap: 12px;
+  }
+  .eye-session-top-actions > .text-button {
+    font-size: 9px;
+    min-height: 38px;
+    gap: 4px;
+  }
+  .eye-session-top-actions > .text-button > svg {
+    width: 11px;
+  }
+  .eye-exercise-session .session-top > .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+  .eye-session-top-actions > .icon-button {
+    height: 35px;
+    width: 35px;
+  }
+  .eye-exercise-session.session--eyes .session-inner > p {
+    left: 20px;
+    right: 20px;
+    top: 72px;
+    font-size: 12px;
+  }
+  .eye-canvas-settings {
+    top: 119px;
+    left: 16px;
+    right: 16px;
+    justify-content: center;
+    gap: 22px;
+  }
+  .eye-canvas-settings label {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .eye-canvas-settings select {
+    font-size: 11px;
+    min-height: 30px;
+  }
+  .eye-exercise-session.session--eyes .eye-stage {
+    top: 154px;
+  }
+  .eye-guide-session .eye-session-inner {
+    padding: 30px 0 12px;
+  }
+  .eye-guide-session .eye-session-inner > h2 {
+    font-size: 35px;
+    line-height: 1.25;
+  }
+  .eye-guide-session .eye-session-inner > p {
+    font-size: 13px;
+  }
+  .eye-guide-content {
+    flex-direction: column;
+    gap: 18px;
+    margin: 20px 0;
+    min-height: 0;
+    max-width: 500px;
+  }
+  .eye-session-sketch {
+    width: 220px;
+    height: 200px;
+  }
+  .eye-guide-instructions {
+    max-width: 480px;
+    text-align: center;
+    width: 100%;
+    flex: initial;
+  }
+  .eye-guide-instructions .eyebrow {
+    justify-content: center;
+    font-size: 9px;
+    margin-bottom: 12px;
+  }
+  .eye-guide-instructions h3 {
+    font-size: 31px;
+  }
+  .eye-guide-instructions p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 14px;
+  }
+  .eye-guide-instructions .eye-guide-note {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 15px;
+  }
+  .eye-guide-instructions > .button {
+    min-height: 44px;
+    font-size: 12px;
+    margin-top: 20px;
+    white-space: normal;
+  }
+  .eye-guide-emblem {
+    width: 120px;
+    height: 120px;
+    margin: 15px auto 20px;
+  }
+  .eye-guide-emblem > svg {
+    width: 52px;
+    height: 52px;
+  }
+  .eye-current-instruction {
+    min-height: 0;
+  }
+  .eye-guide-navigation {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .eye-guide-navigation .button {
+    font-size: 11px;
+    min-height: 44px;
+  }
+  .eye-guide-session .session-controls {
+    gap: 12px;
+  }
+  .eye-guide-session .session-controls .text-button {
+    font-size: 11px;
+    flex-basis: auto;
+  }
+  .eye-guide-session .session-controls .button {
+    font-size: 11px;
+    min-width: 90px;
+    min-height: 44px;
+    padding: 11px 13px;
+  }
+  .eye-guide-session .session-timer {
+    font-size: 22px;
+    margin-right: 0;
+  }
+  .eye-session-comfort-note {
+    font-size: 11px !important;
+    line-height: 1.8 !important;
+    max-width: 340px !important;
+  }
+  .eye-before-start {
+    font-size: 12px;
+  }
+  .eye-guide-session .session-progress {
+    margin-top: 21px;
+  }
+  .eye-guide-session .session-inner > .eyebrow {
+    font-size: 9px;
+  }
+  .eye-guide-session .session-controls {
+    flex-wrap: wrap;
+  }
+  .eye-exercise-session .session-inner > .eye-session-comfort-note {
+    font-size: 11px;
+  }
+  .eye-exercise-session.session--eyes .session-controls {
+    gap: 14px;
+  }
+  .eye-exercise-session.session--eyes .session-controls .text-button {
+    flex-basis: auto;
+  }
+  .eye-exercise-session .session-inner > .eye-session-comfort-note {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink-emblem > svg {
+    animation: none;
+  }
+}
+
+/* Grouped eye routines. */
+.eye-routines-section {
+  margin: 34px 0 40px;
+}
+.eye-routines-section > .section-heading {
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+.eye-routines-hint {
+  font-size: 11px;
+  color: #a5bb92;
+}
+.eye-routine-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.eye-routine-preset {
+  padding: 21px;
+  border: 1px solid #425737;
+  border-radius: 9px;
+  background: #202c1d;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.eye-routine-preset.selected {
+  border-color: #9ab77d;
+  background: #263720;
+}
+.eye-routine-preset-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.eye-routine-preset-heading .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.eye-routine-preset-heading > .icon-button {
+  width: 30px;
+  height: 30px;
+}
+.eye-routine-preset h3 {
+  font-family: var(--display);
+  font-weight: 450;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #e1ecd5;
+  letter-spacing: -0.025em;
+}
+.eye-routine-preset > p {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #b2c5a0;
+  margin-top: 12px;
+  min-height: 45px;
+}
+.eye-routine-preset > ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px 0 22px;
+  margin: 0;
+  color: #bfceaf;
+  font-size: 11px;
+  line-height: 1.5;
+  flex: 1;
+}
+.eye-routine-preset > ol > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eye-routine-preset > ol > li > span {
+  font-size: 8px;
+  color: #a6be91;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+.eye-routine-preset > .button {
+  justify-content: space-between;
+  font-size: 11px;
+  min-height: 39px;
+}
+.eye-individual-heading {
+  margin-bottom: 22px;
+  padding-top: 25px;
+  border-top: 1px solid #3b4d31;
+}
+.eye-routine-context {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  width: min(640px, 100%);
+  text-align: left;
+  margin: 20px auto 0;
+  color: #b4caa0;
+}
+.eye-routine-context > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.eye-routine-context strong {
+  font-size: 12px;
+  font-weight: 450;
+  color: #d4e4c0;
+  line-height: 1.4;
+}
+.eye-routine-context > div > span {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #aac093;
+}
+.eye-routine-context > ol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+.eye-routine-context > ol > li {
+  width: 6px;
+  height: 6px;
+  background: #6f875c;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.eye-routine-context > ol > li.visited {
+  background: #b1c899;
+}
+.eye-routine-context > ol > li[aria-current="step"] {
+  background: #d4e8bc;
+  box-shadow: 0 0 0 3px #bad49a20;
+}
+.session--eyes .eye-routine-context {
+  position: absolute;
+  top: 72px;
+  left: 32px;
+  width: auto;
+  max-width: 420px;
+  margin: 0;
+  z-index: 2;
+}
+.routine-exercise-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto 0;
+}
+.routine-exercise-navigation > .button {
+  font-size: 11px;
+  min-height: 38px;
+}
+.session--eyes .routine-exercise-navigation {
+  position: absolute;
+  bottom: 38px;
+  left: 32px;
+  right: 32px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.session--eyes .routine-exercise-navigation > .button {
+  pointer-events: auto;
+}
+.eye-guide-session.eye-routine-active .eye-guide-content {
+  margin-top: 24px;
+}
+.eye-guide-session.eye-routine-active .eye-session-inner {
+  padding-top: 20px;
+}
+.eye-routine-interlude .session-inner {
+  width: min(760px, 100%);
+  min-height: 0;
+  padding: 30px 0;
+}
+.eye-routine-interlude .session-inner > h2 {
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.2;
+}
+.eye-routine-interlude .session-inner > p {
+  max-width: 600px;
+}
+.routine-transition-preview {
+  width: 320px;
+  max-width: 100%;
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b5d29a;
+  margin: 28px 0;
+}
+.routine-transition-preview > svg {
+  width: 100%;
+  height: 100%;
+}
+.routine-transition-preview > img {
+  height: 190px;
+  width: 220px;
+  object-fit: contain;
+  filter: saturate(0.55);
+}
+.routine-transition-number {
+  width: 120px;
+  height: 120px;
+  border: 1px solid #8ea96d66;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 50px;
+  color: #cde2b6;
+}
+.routine-summary-steps {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 12px auto 25px;
+  max-width: 650px;
+  color: #b9cdaa;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.routine-summary-steps > li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.routine-summary-steps > li > span {
+  width: 21px;
+  height: 21px;
+  border: 1px solid #6a8552;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 8px;
+  color: #bfd8a6;
+  flex-shrink: 0;
+}
+.routine-summary-steps > li[aria-current="step"] {
+  color: #e2efd6;
+}
+.routine-summary-steps > li[aria-current="step"] > span {
+  background: #c5dcb0;
+  color: #2d4122;
+  border-color: #c5dcb0;
+}
+.routine-transition-count {
+  font-size: 13px;
+  color: #c4d8b0;
+  min-width: 110px;
+  font-variant-numeric: tabular-nums;
+}
+.routine-transition-note {
+  font-size: 11px !important;
+  color: #aac195 !important;
+  margin-top: 24px !important;
+  line-height: 1.8 !important;
+}
+.eye-routine-interlude .session-controls .button {
+  font-size: 12px;
+}
+.eye-routine-interlude .session-complete {
+  margin-block: 35px;
+}
+.eye-routine-interlude .session-controls {
+  margin-top: 12px;
+}
+@media (max-width: 1100px) {
+  .eye-routine-presets {
+    gap: 12px;
+  }
+  .eye-routine-preset {
+    padding: 17px;
+  }
+  .eye-routine-preset h3 {
+    font-size: 27px;
+  }
+  .eye-routine-preset > p {
+    font-size: 11px;
+  }
+  .eye-routine-preset-heading .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+  .eye-routine-preset > ol {
+    font-size: 10px;
+  }
+  .eye-routines-hint {
+    font-size: 10px;
+  }
+  .session--eyes .eye-routine-context {
+    left: 24px;
+    max-width: 330px;
+  }
+}
+@media (max-width: 900px) and (min-width: 721px) {
+  .eye-routine-presets {
+    grid-template-columns: 1fr;
+  }
+  .eye-routine-preset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    padding: 20px;
+  }
+  .eye-routine-preset-heading {
+    grid-column: 1;
+  }
+  .eye-routine-preset h3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .eye-routine-preset > p {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 12px;
+    min-height: 0;
+  }
+  .eye-routine-preset > ol {
+    grid-column: 2;
+    grid-row: 1/4;
+    padding: 5px 0 15px;
+    font-size: 11px;
+  }
+  .eye-routine-preset > .button {
+    grid-column: 1/3;
+    margin-top: 14px;
+  }
+  .eye-routines-section > .section-heading {
+    align-items: flex-start;
+  }
+  .eye-routines-hint {
+    max-width: 140px;
+    text-align: right;
+    line-height: 1.8;
+  }
+}
+@media (max-width: 720px) {
+  .eye-routines-section {
+    margin-top: 28px;
+  }
+  .eye-routines-section > .section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .eye-routines-hint {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .eye-routine-presets {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .eye-routine-preset {
+    padding: 21px;
+  }
+  .eye-routine-preset h3 {
+    font-size: 32px;
+  }
+  .eye-routine-preset > p {
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 0;
+  }
+  .eye-routine-preset > ol {
+    font-size: 12px;
+    padding-block: 20px;
+    gap: 10px;
+  }
+  .eye-routine-preset > ol > li > span {
+    font-size: 9px;
+  }
+  .eye-routine-preset-heading .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+  .eye-routine-preset-heading > .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+  .eye-routine-preset > .button {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .eye-routine-context {
+    gap: 12px;
+    max-width: 420px;
+    margin-top: 23px;
+  }
+  .eye-routine-context strong {
+    font-size: 11px;
+  }
+  .eye-routine-context > div > span {
+    font-size: 10px;
+  }
+  .eye-routine-context > ol {
+    gap: 5px;
+  }
+  .eye-routine-context > ol > li {
+    width: 5px;
+    height: 5px;
+  }
+  .session--eyes .eye-routine-context {
+    left: 20px;
+    right: 20px;
+    top: 159px;
+    max-width: none;
+    width: auto;
+  }
+  .eye-routine-active.session--eyes .eye-stage {
+    top: 205px;
+    bottom: 220px;
+  }
+  .eye-routine-active.session--eyes .session-controls {
+    bottom: 98px;
+  }
+  .eye-routine-active.session--eyes .session-progress {
+    bottom: 78px;
+  }
+  .eye-routine-active.session--eyes .routine-exercise-navigation {
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+  }
+  .routine-exercise-navigation > .button {
+    min-height: 44px;
+    font-size: 11px;
+    padding: 11px 13px;
+  }
+  .eye-guide-session.eye-routine-active .routine-exercise-navigation {
+    margin-top: 16px;
+    max-width: 420px;
+  }
+  .eye-guide-session.eye-routine-active .eye-guide-content {
+    margin-top: 18px;
+  }
+  .eye-routine-interlude .session-inner {
+    padding: 25px 0;
+  }
+  .eye-routine-interlude .session-inner > .eyebrow {
+    font-size: 9px;
+  }
+  .eye-routine-interlude .session-inner > h2 {
+    font-size: 36px;
+  }
+  .eye-routine-interlude .session-inner > p {
+    font-size: 13px;
+  }
+  .routine-transition-preview {
+    height: 145px;
+    width: 270px;
+    margin-block: 22px;
+  }
+  .routine-summary-steps {
+    font-size: 11px;
+    gap: 10px 14px;
+    margin-bottom: 20px;
+  }
+  .routine-transition-count {
+    font-size: 12px;
+    min-width: 100%;
+    text-align: center;
+  }
+  .eye-routine-interlude .session-controls {
+    gap: 12px;
+  }
+  .eye-routine-interlude .session-controls .button {
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .routine-transition-note {
+    font-size: 11px !important;
+  }
+  .eye-routine-interlude .session-top > .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+    max-width: 180px;
+    line-height: 1.8;
+  }
+  .eye-routine-interlude .session-inner {
+    min-height: 0;
+  }
+  .eye-routine-active .eye-session-comfort-note {
+    margin-top: 18px !important;
+  }
+}

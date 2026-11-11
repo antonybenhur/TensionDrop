@@ -1,0 +1,5 @@
+{
+  "asset": "public/sketches/fingers-woman-sequence.png",
+  "method": "Built-in image edit; preserve reference identity and transparency",
+  "prompt": "Edit this two-cell pencil sprite sheet. Preserve the woman's exact face, hair, ivory blouse, sage colours, pencil shading, chair, desk, scale, crop, transparent background, and two equal side-by-side cells. Change ONLY the hands/forearms in both cells so this becomes a clear finger-opening demonstration. Do NOT leave the hands crossed or folded together. In BOTH cells, both forearms rest separately on the table, hands in front, palms facing down and fingers pointing forward. LEFT CELL: fingers naturally loosely curled/resting close together. RIGHT CELL: the same fingers visibly but gently straighten and open a little, separated enough to see the difference. Both wrists stay neutral and both forearms stay in exactly the same supported position between cells. Exactly two hands and five fingers each. The right cell must clearly differ from the left in finger position; everything else stays unchanged. No added text, symbols, outlines, arrows, background matte or new objects."
+}

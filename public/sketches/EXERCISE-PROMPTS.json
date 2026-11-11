@@ -1,0 +1,75 @@
+{
+  "tool": "Built-in image generation",
+  "transparent_background": true,
+  "reference": "Existing movement.png and release.png, as character and style references",
+  "assets": [
+    {
+      "key": "twist-sequence",
+      "type": "movement",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Create ONE wide landscape SPRITE SHEET with EXACTLY TWO equally sized side-by-side square cells, 2:1 total aspect ratio. Left half is frame A, right half is frame B. Each cell has its subject centred at exactly the same relative position and scale with matching viewpoint, clothing, chair and margins. Complete figure contained within its own half, no overlap between cells, no border. These two cells will alternate in the app to teach the motion. Keep all non-moving body parts aligned between frames. Full seated figure viewed almost front-on, feet flat, arms loosely crossed with hands at opposite shoulders. A: torso and face pointing forward in neutral position. B: upper torso and head turned modestly toward her left while hips, knees, feet and chair remain facing forward. No strained or extreme twist.",
+      "path": "public/sketches/twist-sequence.png"
+    },
+    {
+      "key": "neck-sequence",
+      "type": "movement",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Create ONE wide landscape SPRITE SHEET with EXACTLY TWO equally sized side-by-side square cells, 2:1 total aspect ratio. Left half is frame A, right half is frame B. Each cell has its subject centred at exactly the same relative position and scale with matching viewpoint, clothing, chair and margins. Complete figure contained within its own half, no overlap between cells, no border. These two cells will alternate in the app to teach the motion. Keep all non-moving body parts aligned between frames. Waist-up front view of seated adult, hands supported on lap, shoulders relaxed and level. A: head looking straight ahead. B: ONLY head turned gently toward her left, nose clearly points to the side. Shoulders and torso stay exactly front-facing. No neck tilt or stretching with hands.",
+      "path": "public/sketches/neck-sequence.png"
+    },
+    {
+      "key": "chest-sequence",
+      "type": "movement",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Create ONE wide landscape SPRITE SHEET with EXACTLY TWO equally sized side-by-side square cells, 2:1 total aspect ratio. Left half is frame A, right half is frame B. Each cell has its subject centred at exactly the same relative position and scale with matching viewpoint, clothing, chair and margins. Complete figure contained within its own half, no overlap between cells, no border. These two cells will alternate in the app to teach the motion. Keep all non-moving body parts aligned between frames. Full seated figure viewed three-quarter front, feet flat and back upright, no arching. A: arms and hands resting on lap in neutral seated position. B: upper arms eased a little out to the sides below shoulder height, elbows softly bent, palms relaxed, chest gently open. No overhead reach, no deep back bend. Show small safe motion.",
+      "path": "public/sketches/chest-sequence.png"
+    },
+    {
+      "key": "march-sequence",
+      "type": "movement",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Create ONE wide landscape SPRITE SHEET with EXACTLY TWO equally sized side-by-side square cells, 2:1 total aspect ratio. Left half is frame A, right half is frame B. Each cell has its subject centred at exactly the same relative position and scale with matching viewpoint, clothing, chair and margins. Complete figure contained within its own half, no overlap between cells, no border. These two cells will alternate in the app to teach the motion. Keep all non-moving body parts aligned between frames. Full seated figure almost front-facing, hands resting lightly at sides of stable chair, torso upright. A: both feet flat, knees at comfortable right angle. B: one bent knee raised slightly so that same foot is 8 cm off floor; other foot stays flat and pelvis remains on seat. Not a straight-leg kick, no standing. Feet and chair fully inside both frames.",
+      "path": "public/sketches/march-sequence.png"
+    },
+    {
+      "key": "ankle-sequence",
+      "type": "movement",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Create ONE wide landscape SPRITE SHEET with EXACTLY TWO equally sized side-by-side square cells, 2:1 total aspect ratio. Left half is frame A, right half is frame B. Each cell has its subject centred at exactly the same relative position and scale with matching viewpoint, clothing, chair and margins. Complete figure contained within its own half, no overlap between cells, no border. These two cells will alternate in the app to teach the motion. Keep all non-moving body parts aligned between frames. Side three-quarter view of seated adult on simple chair. One leg comfortably extended a little forward with foot off floor, other foot grounded; hands rest on chair sides. Same lifted leg and knee position in both cells. A: lifted foot gently pointing toes forward away from shin. B: SAME ankle flexes so toes point gently back toward shin. Emphasize clear foot angle difference, no whole-leg lift between frames. Show entire body and feet, no cropping.",
+      "path": "public/sketches/ankle-sequence.png"
+    },
+    {
+      "key": "jaw-softening",
+      "type": "somatic",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Single square composition. Close bust portrait in side three-quarter view. Woman resting comfortably with eyes softly closed, lips very slightly parted and jaw at ease. NO hand on jaw, NO mouth stretch, no large open mouth. Neck, shoulders, and face relaxed. Clearly a quiet jaw release rather than massage. Generous margins.",
+      "path": "public/sketches/jaw-softening.png"
+    },
+    {
+      "key": "resting-hands",
+      "type": "somatic",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Single square composition. Close view of both forearms resting comfortably on a tabletop, with open loose hands and naturally curved relaxed fingers. Small part of cream sleeves and torso visible. Show exactly two anatomically correct hands, five fingers each, neither clenched nor stretching. Focus on soft hands and supported forearms. Generous margins.",
+      "path": "public/sketches/resting-hands.png"
+    },
+    {
+      "key": "grounded-seat",
+      "type": "somatic",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Single square composition. Full figure three-quarter front seated comfortably with back supported by simple chair, feet flat and clearly contacting a faint minimal floor line, hands supported on thighs, eyes open with neutral easy gaze. Focus the pencil contrast on feet, chair support and hands, with face lighter. No pose change, no stretch. Include complete feet and chair with generous margins.",
+      "path": "public/sketches/grounded-seat.png"
+    },
+    {
+      "key": "body-rest",
+      "type": "somatic",
+      "prompt": "Use case: scientific-educational. Original premium TensionDrop wellness app pencil illustration. Use the reference only for the same adult woman's appearance, cream loose blouse, sage trousers, simple wooden chair, and delicate ivory/sage pencil medium with restrained crosshatching. Actual transparent background. Warm ivory #e5e6d2 and sage #cadbb1 #90a779, visible on a deep forest app background. Anatomically correct, calm ordinary adult, gentle comfortable range. NO text, lettering, labels, numbers, arrows, UI, borders, watermark, background scenery, or decorative plants. Single square composition. Full figure side three-quarter view reclining gently against a supportive chair back, head comfortably neutral, shoulders and loose hands resting, both feet on floor. Eyes softly closed. Show subtle fine contour lines across the whole clothed body, without glow, symbols, energy effects or anatomy diagrams. A quiet whole-body scan, no stretch, calm natural posture. Generous margins.",
+      "path": "public/sketches/body-rest.png"
+    }
+  ],
+  "refinements": [
+    {
+      "key": "chest-sequence-clean",
+      "path": "public/sketches/chest-sequence-clean.png",
+      "prompt": "Edit only the transparency around this two-cell pencil sprite sheet. Remove the pale gray/white halo, matte and shadow surrounding both seated figures; all space outside the actual pencil figure and chair must be genuinely transparent. Keep the same two positions, same canvas dimensions, same equal left/right cell layout, face, anatomy, clothing, chair, scale, colors and all illustration detail. Do not change either pose. No text or new elements."
+    }
+  ],
+  "selectedMovementSheets": [
+    "twist-sequence",
+    "neck-sequence",
+    "chest-sequence-clean",
+    "march-sequence",
+    "ankle-sequence"
+  ]
+}

@@ -1,0 +1,229 @@
+.saved-soundscapes {
+  margin-bottom: 36px;
+}
+.song-name-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 9px;
+  font-size: 12px;
+  margin-top: 16px;
+  color: #c8d8b7;
+}
+.song-name-field span {
+  color: #9bad8a;
+}
+.song-name-field input {
+  grid-column: 1/-1;
+  width: 100%;
+  max-width: 100%;
+}
+.soundscape-current {
+  grid-column: 1/-1;
+  width: 100%;
+  max-width: 720px;
+  padding: 24px;
+  background: #1d281e;
+  border: 1px solid #495d3c;
+  border-radius: 9px;
+}
+.song-current-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.song-current-heading h3 {
+  font-size: 23px;
+  line-height: 1.4;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.soundscape-soundtrack > .eyebrow {
+  display: none;
+}
+.soundscape-soundtrack .routine-video-player {
+  min-width: 200px;
+  min-height: 200px;
+}
+.soundscape-soundtrack .routine-video-player iframe {
+  width: 100%;
+  height: clamp(200px, 34vw, 360px);
+  border-radius: 6px;
+}
+.soundscape-soundtrack p {
+  max-width: 100%;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.soundtrack-play {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.song-library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #3c4b30;
+  padding-top: 30px;
+  margin-top: 8px;
+}
+.song-library-heading .eyebrow {
+  font-size: 10px;
+}
+.song-library-heading h2 {
+  font-size: 28px;
+  font-weight: 450;
+  margin-top: 12px;
+}
+.song-library-heading > span {
+  font-size: 12px;
+  color: #b6cba0;
+  white-space: nowrap;
+}
+.song-library-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0;
+}
+.song-library-list > li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid #354730;
+  padding: 20px 12px;
+  min-width: 0;
+}
+.song-library-list > li.selected {
+  background: #23301f;
+}
+.song-library-mark {
+  color: #bdd1a6;
+}
+.song-library-copy {
+  min-width: 0;
+}
+.song-library-copy input {
+  width: 100%;
+  font-size: 17px;
+  font-weight: 450;
+  background: transparent;
+  border-color: transparent;
+  padding: 6px 8px;
+  margin-left: -8px;
+  border-radius: 5px;
+  text-overflow: ellipsis;
+}
+.song-library-copy input:hover {
+  border-color: #4e6540;
+}
+.song-library-copy small {
+  display: block;
+  font-size: 11px;
+  color: #acbf99;
+  margin-top: 5px;
+}
+.song-library-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.song-library-actions .button,
+.song-library-actions .text-button {
+  font-size: 12px;
+  min-height: 40px;
+}
+.song-library-actions .icon-button {
+  color: #afc39b;
+}
+.song-library-empty {
+  padding: 38px 0;
+  color: #adc49a;
+}
+.song-library-empty p {
+  font-size: 18px;
+  color: #e0e8d6;
+  margin: 17px 0 10px;
+}
+.song-library-empty span,
+.song-library-note {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #aebe9d;
+}
+.song-library-undo {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 0;
+  color: #c7d7b5;
+  font-size: 13px;
+}
+.song-library-undo .text-button {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.song-library-note {
+  margin-top: 20px;
+}
+.routine-music select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .song-library-list > li {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+  .song-library-actions {
+    grid-column: 2/-1;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .song-library-actions .icon-button {
+    margin-left: auto;
+  }
+}
+@media (max-width: 600px) {
+  .song-library-heading {
+    align-items: end;
+  }
+  .song-library-heading h2 {
+    font-size: 25px;
+  }
+  .song-library-copy input {
+    font-size: 16px;
+  }
+  .song-library-list > li {
+    padding: 18px 4px;
+    gap: 12px;
+  }
+  .song-library-actions .button,
+  .song-library-actions .text-button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .song-name-field {
+    font-size: 13px;
+  }
+  .soundscape-current {
+    padding: 17px;
+  }
+  .song-current-heading h3 {
+    font-size: 21px;
+  }
+  .song-library-undo {
+    align-items: flex-start;
+    line-height: 1.7;
+  }
+  .soundscape-soundtrack .routine-video-player iframe {
+    height: 210px;
+  }
+  .song-library-note {
+    font-size: 13px;
+  }
+}

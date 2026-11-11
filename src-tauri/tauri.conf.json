@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TensionDrop",
+  "version": "0.1.0",
+  "identifier": "org.tensiondrop.desktop",
+  "build": {"beforeDevCommand":"npm run dev","devUrl":"http://127.0.0.1:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},
+  "app": {
+    "windows": [{"label":"main","title":"TensionDrop","width":1280,"height":900,"minWidth":360,"minHeight":500}],
+    "security": {
+      "csp":"default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data:; font-src 'self'; connect-src ipc: http://ipc.localhost https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'",
+      "capabilities":["main"]
+    }
+  },
+  "bundle":{"active":true,"targets":"all","category":"HealthAndFitness","shortDescription":"Small pauses for your working day","icon":["icons/icon.png","icons/icon.ico","icons/icon.icns"]}
+}

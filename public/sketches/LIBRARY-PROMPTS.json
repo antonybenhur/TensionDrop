@@ -1,0 +1,18 @@
+{
+  "tool": "Built-in image generation",
+  "transparent_background": true,
+  "assets": [
+    {
+      "key": "movement",
+      "prompt": "Use case: illustration-story. Original premium editorial pencil illustration for TensionDrop wellness app. Genuinely transparent background. Delicate warm ivory and sage green pencil lines (#e5e6d2 #cadbb1 #90a779), light crosshatching and subtle sage watercolor shading, visible against deep forest #151a17. Calm, mature, elegant, hand-drawn, anatomically plausible adult wearing loose simple clothing. Generous clear margins, single pose in a square composition. No text, lettering, numbers, arrows, logos, frames or watermark. Subject: full seated adult on a simple solid chair, feet flat and grounded, arms crossed loosely with hands near opposite shoulders, torso turned gently a little to one side while hips face forward. A small elegant botanical sprig beside the chair. Comfortable small upper-body twist, no extreme flexibility. Correct hands and body proportions."
+    },
+    {
+      "key": "breathing",
+      "prompt": "Use case: illustration-story. Original premium editorial pencil illustration for TensionDrop wellness app. Genuinely transparent background. Delicate warm ivory and sage green pencil lines (#e5e6d2 #cadbb1 #90a779), light crosshatching and subtle sage watercolor shading, visible against deep forest #151a17. Calm, mature, elegant, hand-drawn, anatomically plausible adult wearing loose simple clothing. Generous clear margins, single pose in a square composition. No text, lettering, numbers, arrows, logos, frames or watermark. Subject: waist-up three-quarter view of an adult sitting comfortably upright in a simple chair, shoulders relaxed, one hand resting gently on lower ribs and the other on lap. Eyes softly lowered, peaceful neutral face. Suggest easy natural breathing with two faint airy curved pencil strokes beside torso, no arrows. Correct anatomy and hands. Elegant quiet silhouette."
+    },
+    {
+      "key": "release",
+      "prompt": "Use case: illustration-story. Original premium editorial pencil illustration for TensionDrop wellness app. Genuinely transparent background. Delicate warm ivory and sage green pencil lines (#e5e6d2 #cadbb1 #90a779), light crosshatching and subtle sage watercolor shading, visible against deep forest #151a17. Calm, mature, elegant, hand-drawn, anatomically plausible adult wearing loose simple clothing. Generous clear margins, single pose in a square composition. No text, lettering, numbers, arrows, logos, frames or watermark. Subject: chest-up three-quarter view of a seated adult resting their forearms comfortably on a table, hands loose, jaw neutral and relaxed, shoulders softly at rest. Eyes gently closed, no effort or stretching. Tiny botanical sprig secondary. Correct anatomy and hands. Convey a moment of supported rest."
+    }
+  ]
+}
