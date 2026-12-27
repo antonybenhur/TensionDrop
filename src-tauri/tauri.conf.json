@@ -11,5 +11,5 @@
       "capabilities":["main"]
     }
   },
-  "bundle":{"active":true,"targets":"all","category":"HealthAndFitness","shortDescription":"Small pauses for your working day","icon":["icons/icon.png","icons/icon.ico","icons/icon.icns"]}
+  "bundle":{"active":true,"targets":"all","category":"Healthcare and Fitness","shortDescription":"Small pauses for your working day","icon":["icons/icon.png","icons/icon.ico","icons/icon.icns"]}
 }
