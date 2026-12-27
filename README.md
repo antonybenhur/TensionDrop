@@ -73,7 +73,7 @@ TensionDrop is a free, open-source **Tauri v2 + React + TypeScript** desktop app
 
 ## Download Installers (Windows & macOS)
 
-Pre-built installers (`.msi` / `.exe` for Windows and `.dmg` for macOS) are built automatically via GitHub Actions on tagged releases (`v*`). Check the **[Releases](https://github.com/antonybenhur/TDrop/releases)** page.
+Pre-built installers (`.msi` / `.exe` for Windows and `.dmg` for macOS) are built automatically via GitHub Actions on tagged releases (`v*`). Check the **[Releases](https://github.com/antonybenhur/TensionDrop/releases)** page.
 
 > **Unsigned build note:** Until installers are code-signed, **Windows SmartScreen** may show *"More info → Run anyway"* and **macOS Gatekeeper** may ask you to right-click the app → **Open** on first launch.
 
@@ -88,8 +88,8 @@ Pre-built installers (`.msi` / `.exe` for Windows and `.dmg` for macOS) are buil
 ### Commands
 
 ```sh
-git clone https://github.com/antonybenhur/TDrop.git
-cd TDrop
+git clone https://github.com/antonybenhur/TensionDrop.git
+cd TensionDrop
 npm ci
 
 # Run the native Tauri v2 desktop app (Windows / macOS / Linux)
@@ -114,7 +114,7 @@ npm run desktop:build                         # Build native installer locally
 ## Architecture
 
 ```text
-TDrop/
+TensionDrop/
 ├── .github/workflows/release.yml  # Automated Windows & macOS installer releases
 ├── public/
 │   ├── images/                    # Bundled nature photography
