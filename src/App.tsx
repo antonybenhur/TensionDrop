@@ -15,12 +15,16 @@ import {
   ArrowRight,
   ArrowUpRight,
   AudioLines,
+  BedDouble,
+  BookText,
   Check,
   ChevronDown,
-  ChevronRight,
   CircleHelp,
+  Droplets,
+  Dumbbell,
   Eye,
   Feather,
+  Flower2,
   Headphones,
   Heart,
   LayoutGrid,
@@ -29,15 +33,17 @@ import {
   Menu,
   Moon,
   Scale,
-  MoreHorizontal,
   Pause,
+  Pill,
   Play,
   Plus,
   Settings2,
   ShieldCheck,
   SlidersHorizontal,
   Smile,
+  Sparkles,
   Sprout,
+  Sun,
   Timer,
   TrendingUp,
   Volume2,
@@ -71,6 +77,8 @@ import "./habits.css";
 import "./overview.css";
 import "./wellness.css";
 import "./songs.css";
+import "./theme.css";
+import "./dark.css";
 import { readStored } from "./services/storage";
 import { habitDue, setHabitLog, type Habit, type HabitLog } from "./lib/habits";
 import {
@@ -115,6 +123,14 @@ const SoundscapeSongs=lazy(()=>import("./components/SoundscapeSongs"));
 const QuickReset=lazy(()=>import("./components/QuickReset"));
 const WorkspaceComfort=lazy(()=>import("./components/WorkspaceComfort"));
 const ComfortSettings=lazy(()=>import("./components/ComfortSettings"));
+const MeditationPage=lazy(()=>import("./components/MeditationPage"));
+const AffirmationsPage=lazy(()=>import("./components/AffirmationsPage"));
+const WellbeingStats=lazy(()=>import("./components/WellbeingStats"));
+const SupplementsPage=lazy(()=>import("./components/SupplementsPage"));
+const JournalPage=lazy(()=>import("./components/JournalPage"));
+const WorkoutPlannerPage=lazy(()=>import("./components/WorkoutPlannerPage"));
+const HydrationPage=lazy(()=>import("./components/HydrationPage"));
+const SleepPage=lazy(()=>import("./components/SleepPage"));
 type Page =
   | "quick" | "workspace" | "comfort"
   | "overview"
@@ -123,50 +139,69 @@ type Page =
   | "somatic"
   | "movement"
   | "breathing"
+  | "meditation"
+  | "affirmations"
   | "reminders"
   | "habits"
   | "fasting"
+  | "hydration"
+  | "sleep"
+  | "supplements"
+  | "workouts"
+  | "journal"
   | "weight"
   | "wellbeing"
   | "insights"
   | "soundscapes";
-const navigation: { id: Page; label: string; icon: LucideIcon }[] = [
-  { id: "overview", label: "Overview", icon: LayoutGrid },
-  { id: "quick", label: "Quick Reset", icon: Feather },
-  { id: "routines", label: "Master routines", icon: Sprout },
-  { id: "eyes", label: "Eye care", icon: Eye },
-  { id: "somatic", label: "Somatic release", icon: Waves },
-  { id: "movement", label: "Movement", icon: Activity },
-  { id: "breathing", label: "Breathing", icon: Wind },
-  { id: "workspace", label: "Workspace comfort", icon: Leaf },
-  { id: "reminders", label: "Reminders", icon: Timer },
-  { id: "habits", label: "Habits", icon: ListChecks },
-  { id: "fasting", label: "Fasting journal", icon: Moon },
-  { id: "weight", label: "Weight journal", icon: Scale },
-  { id: "wellbeing", label: "Daily wellbeing", icon: Heart },
-  { id: "insights", label: "Your insights", icon: TrendingUp },
-  { id: "soundscapes", label: "Soundscapes", icon: Headphones },
-  { id: "comfort", label: "Comfort & access", icon: SlidersHorizontal },
+const navigation: {
+  id: Page;
+  label: string;
+  icon: LucideIcon;
+  group: "main" | "practices" | "journals";
+}[] = [
+  { id: "overview", label: "Today", icon: LayoutGrid, group: "main" },
+  { id: "routines", label: "Routines", icon: Sprout, group: "main" },
+  { id: "habits", label: "Habits", icon: ListChecks, group: "main" },
+  { id: "reminders", label: "Reminders", icon: Timer, group: "main" },
+  { id: "soundscapes", label: "Sound", icon: Headphones, group: "main" },
+  { id: "eyes", label: "Eye care", icon: Eye, group: "practices" },
+  { id: "somatic", label: "Somatic", icon: Waves, group: "practices" },
+  { id: "movement", label: "Movement", icon: Activity, group: "practices" },
+  { id: "breathing", label: "Breathing", icon: Wind, group: "practices" },
+  { id: "meditation", label: "Meditation", icon: Flower2, group: "practices" },
+  { id: "affirmations", label: "Affirmations", icon: Sparkles, group: "practices" },
+  { id: "fasting", label: "Fasting", icon: Moon, group: "journals" },
+  { id: "hydration", label: "Hydration", icon: Droplets, group: "journals" },
+  { id: "sleep", label: "Sleep", icon: BedDouble, group: "journals" },
+  { id: "supplements", label: "Supplements", icon: Pill, group: "journals" },
+  { id: "workouts", label: "Activity planner", icon: Dumbbell, group: "journals" },
+  { id: "journal", label: "Journal", icon: BookText, group: "journals" },
+  { id: "weight", label: "Weight", icon: Scale, group: "journals" },
+  { id: "wellbeing", label: "Wellbeing", icon: Heart, group: "journals" },
+  { id: "insights", label: "Insights", icon: TrendingUp, group: "journals" },
+  { id: "workspace", label: "Workspace", icon: Leaf, group: "journals" },
+  { id: "quick", label: "Quick reset", icon: Feather, group: "journals" },
+  { id: "comfort", label: "Settings", icon: SlidersHorizontal, group: "journals" },
 ];
 const soundscapes = [
   {
     id: "rain",
     title: "Forest rain",
-    subtitle: "A softer place to focus",
+    subtitle: "Gentle white noise",
     image: "forest.jpg",
     detail: "Soft, rain-inspired white noise.",
   },
   {
     id: "ocean",
-    title: "Ocean hush",
-    subtitle: "Let the world slow down",
+    title: "Ocean waves",
+    subtitle: "Deep brown noise",
     image: "ocean.jpg",
     detail: "Deep, ocean-inspired brown noise.",
   },
   {
     id: "forest",
-    title: "Mountain stillness",
-    subtitle: "A little room to think",
+    title: "Mountain air",
+    subtitle: "Warm ambient focus",
     image: "alpine-lake.jpg",
     detail: "Warm, low-frequency focus noise.",
   },
@@ -183,7 +218,10 @@ function App() {
   const [page, setPage] = useState<Page>("overview");
   const [settings, setSettings] = useStored("settings", defaultSettings);
   const [desktopPreferences] = useStored("desktop",defaultDesktop);
-  const [accessibility]=useStored("accessibility",defaultAccessibility);
+  const [accessibility, setAccessibility] = useStored(
+    "accessibility",
+    defaultAccessibility,
+  );
   const [modules]=useStored<Record<string,boolean>>("modules",{});
   const [completed, setCompleted] = useStored<Completed[]>("completed", []);
   const [entries, setEntries] = useStored<Entry[]>("entries", []);
@@ -217,6 +255,7 @@ function App() {
     date: string;
     checked: string[];
   }>("supplements", { date: localDate(), checked: [] });
+  const [essentialsList] = useStored<string[]>("essentials", []);
   const [fast, setFast] = useStored<FastState>("fast", {
     started: null,
     target: 16,
@@ -326,6 +365,27 @@ function App() {
     window.addEventListener("tdrop:quick-reset",quick);
     return()=>window.removeEventListener("tdrop:quick-reset",quick);
   },[hasActiveSession]);
+  const [systemDark, setSystemDark] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches
+      : false,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  const themePref = accessibility.theme ?? "light";
+  const resolvedTheme =
+    themePref === "dark" || (themePref === "system" && systemDark)
+      ? "dark"
+      : "light";
+  useEffect(()=>{
+    document.documentElement.dataset.theme=resolvedTheme;
+    const meta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if(meta)meta.content=resolvedTheme==="dark"?"#141311":"#f6f4ef";
+  },[resolvedTheme]);
   useEffect(()=>{
     document.documentElement.dataset.reducedMotion=String(accessibility.reducedMotion);
     document.documentElement.dataset.highContrast=String(accessibility.highContrast);
@@ -431,7 +491,7 @@ function App() {
       },
     ]);
     setSession(null);
-    notify("A little reset, a little more balance. Nicely done.");
+    notify("Session complete.");
   };
 
   return (
@@ -471,89 +531,64 @@ function App() {
                 <span className="brand-period">.</span>
               </span>
             </a>
-            <div className="workspace-label">
-              <span className="tiny-leaf">
-                <Leaf size={12} />
-              </span>{" "}
-              YOUR PERSONAL SPACE
-            </div>
             <nav aria-label="Main navigation">
-              {navigation.filter(item=>modules[item.id]!==false).map(({ id, label, icon: Icon }) => (
-                <div key={id} className="navigation-entry">
-                  {id === "eyes" && (
-                    <span className="nav-group-label">EYES, BODY & MIND</span>
-                  )}
-                  {id === "reminders" && (
-                    <span className="nav-group-label">YOUR DAILY RHYTHM</span>
-                  )}
-                  {id === "habits" && <span className="nav-group-label">PERSONAL WELLNESS</span>}
-                  <button
-                    className={`nav-item ${page === id ? "active" : ""}`}
-                    onClick={() => navigate(id)}
-                    aria-current={page === id ? "page" : undefined}
-                  >
-                    <Icon size={18} strokeWidth={1.6} />
-                    <span>{label}</span>
-                    {page === id && <span className="nav-active-dot" />}
-                  </button>
-                </div>
-              ))}
+              {(["main", "practices", "journals"] as const).map((group) => {
+                const items = navigation.filter(
+                  (item) =>
+                    item.group === group &&
+                    item.id !== "quick" &&
+                    item.id !== "comfort" &&
+                    modules[item.id] !== false,
+                );
+                if (!items.length) return null;
+                return (
+                  <div key={group} className="nav-group">
+                    {group !== "main" && (
+                      <span className="nav-group-label">
+                        {group === "practices" ? "Practices" : "Journals"}
+                      </span>
+                    )}
+                    {items.map(({ id, label, icon: Icon }) => (
+                      <button
+                        key={id}
+                        className={`nav-item ${page === id ? "active" : ""}`}
+                        onClick={() => navigate(id)}
+                        aria-current={page === id ? "page" : undefined}
+                      >
+                        <Icon size={16} strokeWidth={1.75} />
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                );
+              })}
             </nav>
-            <div className="sidebar-pause">
-              <div className="pause-illustration">
-                <Wind size={27} strokeWidth={1.2} />
-                <span />
-                <span />
-              </div>
-              <h3>A pause is productive.</h3>
-              <p>
-                You don't have to earn
-                <br />a moment of calm.
-              </p>
+            <div className="sidebar-footer">
               <button
                 className="calm-button"
                 onClick={() => setSession("sigh")}
               >
-                <Feather size={15} /> Find a little calm{" "}
-                <ArrowUpRight size={15} />
-              </button>
-              <span className="shortcut">
-                <kbd>Ctrl</kbd>
-                <span>+</span>
-                <kbd>Shift</kbd>
-                <span>+</span>
-                <kbd>S</kbd>
-              </span>
-            </div>
-            <div className="sidebar-bottom">
-              <button className="nav-item" onClick={() => setPreferences(true)}>
-                <Settings2 size={18} strokeWidth={1.6} /> Preferences
-              </button>
-              <button className="nav-item" onClick={() => setHelp(true)}>
-                <CircleHelp size={18} strokeWidth={1.6} /> A little guidance{" "}
-                <ArrowUpRight size={14} className="push-right" />
-              </button>
-              <div className="profile">
-                <span className="avatar">
-                  {settings.name ? (
-                    settings.name.slice(0, 1).toUpperCase()
-                  ) : (
-                    <Sprout size={18} />
-                  )}
+                <span className="calm-button-label">
+                  <Feather size={14} strokeWidth={1.8} />
+                  Quick calm
                 </span>
-                <div>
-                  <strong>{settings.name || "Your workspace"}</strong>
-                  <span>Made for your wellbeing</span>
-                </div>
-                <Tip label="Personalize your workspace">
-                  <button
-                    className="icon-button"
-                    aria-label="Personalize workspace"
-                    onClick={() => setPreferences(true)}
-                  >
-                    <MoreHorizontal size={18} />
-                  </button>
-                </Tip>
+                <kbd>Ctrl+Shift+S</kbd>
+              </button>
+              <div className="sidebar-links">
+                <button
+                  className={`nav-item ${page === "comfort" ? "active" : ""}`}
+                  onClick={() => navigate("comfort")}
+                >
+                  <Settings2 size={15} strokeWidth={1.75} />
+                  <span>Settings</span>
+                </button>
+                <button
+                  className="icon-button"
+                  aria-label="Help and guide"
+                  onClick={() => setHelp(true)}
+                >
+                  <CircleHelp size={16} strokeWidth={1.75} />
+                </button>
               </div>
             </div>
           </aside>
@@ -565,39 +600,61 @@ function App() {
                   aria-label="Open navigation"
                   onClick={() => setMobileNav(true)}
                 >
-                  <Menu size={20} />
+                  <Menu size={19} />
                 </button>
-                <span>Your workspace</span>
-                <ChevronRight size={13} />
                 <strong>{navigation.find((n) => n.id === page)?.label}</strong>
               </div>
               <div className="topbar-right">
-                <span className="local-label">
-                  <ShieldCheck size={13} /> Local. Private. Yours.
-                </span>
-                <span className="topbar-divider" />
                 <button
                   className={`focus-button ${settings.quiet ? "is-paused" : ""}`}
                   onClick={() => {
                     setSettings((s) => ({ ...s, quiet: !s.quiet }));
                     notify(
                       settings.quiet
-                        ? "Your reminders are back on."
-                        : "Quiet mode on. Reminder delivery is paused.",
+                        ? "Reminders resumed."
+                        : "Reminders paused.",
                     );
                   }}
                 >
                   <span className="status-dot" />
-                  {settings.quiet ? "Quiet mode" : "Your rhythm is on"}
-                  <ChevronDown size={12} />
+                  {settings.quiet ? "Paused" : "Active"}
+                  <ChevronDown size={13} />
                 </button>
+                <Tip
+                  label={
+                    resolvedTheme === "dark"
+                      ? "Switch to light theme"
+                      : "Switch to dark theme"
+                  }
+                >
+                  <button
+                    className="icon-button theme-toggle"
+                    aria-label={
+                      resolvedTheme === "dark"
+                        ? "Switch to light theme"
+                        : "Switch to dark theme"
+                    }
+                    onClick={() =>
+                      setAccessibility((prev) => ({
+                        ...prev,
+                        theme: resolvedTheme === "dark" ? "light" : "dark",
+                      }))
+                    }
+                  >
+                    {resolvedTheme === "dark" ? (
+                      <Sun size={16} strokeWidth={1.75} />
+                    ) : (
+                      <Moon size={16} strokeWidth={1.75} />
+                    )}
+                  </button>
+                </Tip>
                 <Tip label="Preferences">
                   <button
                     className="icon-button"
                     aria-label="Open preferences"
                     onClick={() => setPreferences(true)}
                   >
-                    <SlidersHorizontal size={17} />
+                    <SlidersHorizontal size={16} strokeWidth={1.75} />
                   </button>
                 </Tip>
               </div>
@@ -615,6 +672,13 @@ function App() {
                     {page==="quick"&&<Suspense fallback={<div className="loading-state">Preparing your reset…</div>}><QuickReset onStart={setMasterSession}/></Suspense>}
                     {page==="workspace"&&<Suspense fallback={<div className="loading-state">Opening workspace comfort…</div>}><WorkspaceComfort onReminder={r=>setGenericReminders(values=>[...values,r])}/></Suspense>}
                     {page==="comfort"&&<Suspense fallback={<div className="loading-state">Opening preferences…</div>}><ComfortSettings routines={savedRoutines} onImport={r=>setSavedRoutines(values=>[...values,...r])} active={hasActiveSession}/></Suspense>}
+                    {page==="meditation"&&<Suspense fallback={<div className="loading-state">Opening meditation…</div>}><MeditationPage onComplete={(seconds,label)=>{setCompleted(list=>[...list,{at:Date.now(),kind:"breathing",seconds,routineName:label}]);notify(`Meditation saved · ${Math.round(seconds/60)} min`);}}/></Suspense>}
+                    {page==="affirmations"&&<Suspense fallback={<div className="loading-state">Opening affirmations…</div>}><AffirmationsPage/></Suspense>}
+                    {page==="supplements"&&<Suspense fallback={<div className="loading-state">Opening supplements…</div>}><SupplementsPage now={now} reminders={genericReminders} onReminders={setGenericReminders} onNotify={notify}/></Suspense>}
+                    {page==="hydration"&&<Suspense fallback={<div className="loading-state">Opening hydration…</div>}><HydrationPage now={now} reminders={genericReminders} onReminders={setGenericReminders} onNotify={notify}/></Suspense>}
+                    {page==="sleep"&&<Suspense fallback={<div className="loading-state">Opening sleep log…</div>}><SleepPage now={now} reminders={genericReminders} onReminders={setGenericReminders} onNotify={notify}/></Suspense>}
+                    {page==="workouts"&&<Suspense fallback={<div className="loading-state">Opening activity planner…</div>}><WorkoutPlannerPage now={now} reminders={genericReminders} onReminders={setGenericReminders} onNotify={notify}/></Suspense>}
+                    {page==="journal"&&<Suspense fallback={<div className="loading-state">Opening journal…</div>}><JournalPage/></Suspense>}
                     {page === "overview" && (
                       <Suspense
                         fallback={
@@ -877,6 +941,22 @@ function App() {
                             )}
                           </div>
                         </div>
+                        <Suspense fallback={null}>
+                          <WellbeingStats
+                            entries={entries}
+                            moodLabels={moodLabels}
+                            essentialsCount={essentialsList.length}
+                            essentialsDone={
+                              supplements.date === localDate()
+                                ? supplements.checked.filter((item) =>
+                                    essentialsList.includes(item),
+                                  ).length
+                                : 0
+                            }
+                            showEssentials={settings.features.supplements}
+                            now={now}
+                          />
+                        </Suspense>
                         <p className="page-footer-note">
                           Your tracking modules can be switched on or off in{" "}
                           <button onClick={() => setPreferences(true)}>

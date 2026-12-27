@@ -17,8 +17,12 @@ import {
   type MasterRoutine,
 } from "../lib/practices";
 import {
+  dailyFrequencyCount,
   dateTimeInput,
   dayNames,
+  formatClockLabel,
+  genericIntervalOptions,
+  genericRepeatLabel,
   makeRoutineReminder,
   nextRoutineTime,
   whenLabel,
@@ -50,7 +54,16 @@ export default function RemindersPage({
   const [note, setNote] = useState("");
   const [when, setWhen] = useState(() => dateTimeInput(Date.now() + 3600000));
   const [repeat, setRepeat] = useState<GenericReminder["repeat"]>("none");
+  const [intervalMinutes, setIntervalMinutes] = useState(60);
+  const [allDay, setAllDay] = useState(false);
+  const [windowStart, setWindowStart] = useState("09:00");
+  const [windowEnd, setWindowEnd] = useState("21:00");
   const [error, setError] = useState("");
+  const perDay = dailyFrequencyCount(
+    intervalMinutes,
+    allDay ? undefined : windowStart,
+    allDay ? undefined : windowEnd,
+  );
   const readyMadeCount = routines.filter((routine) =>
     starterRoutines.some((starter) => starter.id === routine.id),
   ).length;
@@ -62,18 +75,24 @@ export default function RemindersPage({
       setError("Add a title and choose a future time.");
       return;
     }
-    onGeneric([
-      ...generic,
-      {
-        id: crypto.randomUUID(),
-        title: title.trim(),
-        note: note.trim(),
-        when: at,
-        repeat,
-        enabled: true,
-        done: false,
-      },
-    ]);
+    const nextReminder: GenericReminder = {
+      id: crypto.randomUUID(),
+      title: title.trim(),
+      note: note.trim(),
+      when: at,
+      repeat,
+      ...(repeat === "interval"
+        ? {
+            intervalMinutes,
+            ...(!allDay && windowStart && windowEnd && windowStart !== windowEnd
+              ? { windowStart, windowEnd }
+              : {}),
+          }
+        : {}),
+      enabled: true,
+      done: false,
+    };
+    onGeneric([...generic, nextReminder]);
     setTitle("");
     setNote("");
     setError("");
@@ -295,11 +314,70 @@ export default function RemindersPage({
                   }
                 >
                   <option value="none">Just once</option>
+                  <option value="interval">Multiple times a day</option>
                   <option value="daily">Every day</option>
                   <option value="weekly">Every week</option>
                 </select>
               </label>
             </div>
+            {repeat === "interval" && (
+              <div className="generic-frequency-panel">
+                <div className="generic-frequency-row">
+                  <label>
+                    How often
+                    <select
+                      aria-label="Reminder frequency"
+                      value={intervalMinutes}
+                      onChange={(e) =>
+                        setIntervalMinutes(Number(e.target.value))
+                      }
+                    >
+                      {genericIntervalOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    From
+                    <input
+                      aria-label="Active window start"
+                      type="time"
+                      value={windowStart}
+                      disabled={allDay}
+                      onChange={(e) => setWindowStart(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Until
+                    <input
+                      aria-label="Active window end"
+                      type="time"
+                      value={windowEnd}
+                      disabled={allDay}
+                      onChange={(e) => setWindowEnd(e.target.value)}
+                    />
+                  </label>
+                </div>
+                <div className="generic-frequency-meta">
+                  <label className="generic-all-day">
+                    <input
+                      type="checkbox"
+                      checked={allDay}
+                      onChange={(e) => setAllDay(e.target.checked)}
+                    />
+                    <span>All day</span>
+                  </label>
+                  <span className="td-nums">
+                    {perDay} {perDay === 1 ? "reminder" : "reminders"} a day
+                    {allDay || windowStart === windowEnd
+                      ? " · 24 hours"
+                      : ` · ${formatClockLabel(windowStart)} – ${formatClockLabel(windowEnd)}`}
+                  </span>
+                </div>
+              </div>
+            )}
             <p className="form-error" role="alert">
               {error}
             </p>
@@ -334,7 +412,7 @@ export default function RemindersPage({
                       <span>
                         <CalendarDays size={12} />
                         {r.done ? "Completed" : whenLabel(r.when, now)}
-                        {r.repeat !== "none" ? ` · ${r.repeat}` : ""}
+                        {r.repeat !== "none" ? ` · ${genericRepeatLabel(r)}` : ""}
                       </span>
                       {r.done ? (
                         <Check size={15} />

@@ -1,21 +1,19 @@
-// Daily overview: actual routines, habits, fasting, and personal journals.
+// Clean Today overview: direct labels, calm light surfaces, zero clutter.
 import { useMemo } from "react";
+import { m as motion } from "motion/react";
 import {
   Activity,
-  ArrowRight,
   ArrowUpRight,
   Bell,
   Check,
   Clock3,
   Eye,
+  Feather,
   Headphones,
   Heart,
-  Leaf,
   Moon,
   Play,
   Scale,
-  Sprout,
-  StickyNote,
   Waves,
   Wind,
 } from "lucide-react";
@@ -59,33 +57,21 @@ type Destination =
   | "movement"
   | "breathing"
   | "soundscapes";
+
 const moodLabels = [
   "Very tense",
-  "A little tense",
-  "Somewhere in between",
-  "Feeling good",
-  "Feeling calm",
+  "Slightly tense",
+  "Neutral",
+  "Good",
+  "Calm",
 ];
-const libraries = [
-  { page: "eyes", title: "Eye care", detail: "A fresh perspective", icon: Eye },
-  {
-    page: "somatic",
-    title: "Release tension",
-    detail: "A little room to soften",
-    icon: Waves,
-  },
-  {
-    page: "movement",
-    title: "Movement",
-    detail: "Step out of stillness",
-    icon: Activity,
-  },
-  {
-    page: "breathing",
-    title: "Breathing",
-    detail: "Find your own rhythm",
-    icon: Wind,
-  },
+
+const quickLibraries = [
+  { page: "eyes", title: "Eye care", icon: Eye },
+  { page: "somatic", title: "Somatic", icon: Waves },
+  { page: "movement", title: "Movement", icon: Activity },
+  { page: "breathing", title: "Breathing", icon: Wind },
+  { page: "soundscapes", title: "Sound", icon: Headphones },
 ] as const;
 
 export default function TodayOverview({
@@ -125,6 +111,7 @@ export default function TodayOverview({
 }) {
   const dayKey = localDate(new Date(now));
   const [unit] = useStored<"kg" | "lb">("weightUnit", "kg");
+
   const scheduled = useMemo(
     () =>
       reminders
@@ -142,13 +129,18 @@ export default function TodayOverview({
     next ??
     routines.find((routine) => routine.id === "master:complete") ??
     routines[0];
+
   const today = completed.filter(
     (item) => localDate(new Date(item.at)) === dayKey && item.at <= now,
   );
   const routineDone = today.filter((item) => item.kind === "master");
+  const todayMinutes = Math.round(
+    today.reduce((sum, item) => sum + item.seconds, 0) / 60,
+  );
   const todayScheduled = scheduled.filter((reminder) =>
     reminder.days.includes(new Date(now).getDay()),
   );
+
   const todayHabits = useMemo(
     () =>
       habitDaySummary(
@@ -158,9 +150,11 @@ export default function TodayOverview({
       ),
     [habits, habitLogs, dayKey],
   );
+
   const stopwatch = fast.target === null;
   const { elapsed, remaining, reached, progress } = fastingTiming(fast, now);
   const phase = fast.started === null ? null : fastingPhaseAt(elapsed);
+
   const weights = useMemo(
     () =>
       entries
@@ -170,14 +164,37 @@ export default function TodayOverview({
         .sort((a, b) => a.date.localeCompare(b.date)),
     [entries, dayKey],
   );
-  const latestWeight = weights.at(-1),
-    previousWeight = weights.at(-2);
+  const latestWeight = weights.at(-1);
+  const previousWeight = weights.at(-2);
   const displayWeight = (kg: number) =>
     unit === "lb" ? kg * 2.2046226218 : kg;
   const weightChange =
     latestWeight && previousWeight
       ? displayWeight(latestWeight.weight! - previousWeight.weight!)
       : null;
+
+  const weightSpark = useMemo(() => {
+    const slice = weights.slice(-10);
+    if (slice.length < 2) return null;
+    const vals = slice.map((e) => displayWeight(e.weight!));
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const range = max - min || 1;
+    const w = 104;
+    const h = 42;
+    const padX = 5;
+    const padY = 6;
+    const pts = vals.map((v, i) => ({
+      x: padX + (i / (vals.length - 1)) * (w - padX * 2),
+      y: padY + (1 - (v - min) / range) * (h - padY * 2),
+    }));
+    const line = pts
+      .map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+      .join(" ");
+    const area = `${line} L${pts[pts.length - 1].x.toFixed(1)},${h} L${pts[0].x.toFixed(1)},${h} Z`;
+    return { line, area, last: pts[pts.length - 1], w, h };
+  }, [weights, unit]);
+
   const mood = entries.find((entry) => entry.date === dayKey)?.mood;
   const personalReminders = useMemo(
     () =>
@@ -190,274 +207,97 @@ export default function TodayOverview({
     featured?.steps.reduce((sum, step) => sum + step.seconds, 0) ?? 0;
 
   return (
-    <div className="today-overview overview-v2">
-      <header className="overview-intro">
+    <div className="td-today">
+      <header className="td-header">
         <div>
-          <span className="eyebrow overview-date">
-            <span className="overview-date-mark" />
+          <h1>Today</h1>
+          <p className="td-subtitle">
             {new Date(now).toLocaleDateString(undefined, {
               weekday: "long",
               month: "long",
               day: "numeric",
             })}
-          </span>
-          <h1>Your day, with a softer rhythm.</h1>
-          <p>Your routines, habits, and little moments of care, together.</p>
-          <button className="text-button overview-quick-link" onClick={()=>onNavigate("quick")}>How do you feel? Take a Quick Reset <ArrowRight size={15}/></button>
+            <span className="td-sep">·</span>
+            <span className="td-nums">
+              {routineDone.length} break{routineDone.length === 1 ? "" : "s"}
+            </span>
+            {todayHabits.due > 0 && (
+              <>
+                <span className="td-sep">·</span>
+                <span className="td-nums">
+                  {todayHabits.done}/{todayHabits.due} habits
+                </span>
+              </>
+            )}
+            <span className="td-sep">·</span>
+            <span className="td-nums">{todayMinutes} min</span>
+          </p>
         </div>
         <button
-          className="overview-sound-link"
-          onClick={() => onNavigate("soundscapes")}
+          className="button secondary td-quick-btn"
+          onClick={() => onNavigate("quick")}
         >
-          <Headphones size={17} strokeWidth={1.5} />
-          <span>
-            Set the mood<small>Soundscapes & radio</small>
-          </span>
-          <ArrowUpRight size={15} />
+          <Feather size={14} /> Quick reset
         </button>
       </header>
-      <div className="overview-day-summary" aria-label="Today's activity">
-        <span className="overview-summary-label">Today, so far</span>
-        <span>
-          <Check size={14} />
-          <strong>{routineDone.length}</strong> routine
-          {routineDone.length === 1 ? "" : "s"} completed
-        </span>
-        <span>
-          <Leaf size={14} />
-          <strong>
-            {todayHabits.done}
-            {todayHabits.due ? ` / ${todayHabits.due}` : ""}
-          </strong>{" "}
-          habit{todayHabits.scheduled === 1 ? "" : "s"} checked in
-          {todayHabits.skipped ? ` · ${todayHabits.skipped} skipped` : ""}
-        </span>
-        <span>
-          <Clock3 size={14} />
-          <strong>
-            {Math.round(
-              today.reduce((sum, item) => sum + item.seconds, 0) / 60,
-            )}{" "}
-            min
-          </strong>{" "}
-          made for yourself
-        </span>
-      </div>
-      <div className="today-hero-grid">
-        <section className="today-next-routine" aria-label="Your next routine">
+
+      {/* Primary split: Next break + Habits today */}
+      <div className="td-grid-top">
+        <section className="td-hero" aria-label="Next break">
           <img
             src="/images/forest.jpg"
-            alt="Soft daylight falling through a quiet green forest"
+            alt="Sunlight through trees"
             width="800"
             height="533"
             fetchPriority="high"
           />
-          <div className="today-hero-shade" />
-          <div className="today-next-content">
-            <div className="overview-reset-top">
-              <span className="eyebrow">
-                <span className="status-dot" />
-                {quiet
-                  ? "YOUR RHYTHM IS PAUSED"
-                  : next
-                    ? "YOUR NEXT LITTLE RESET"
-                    : "READY WHEN YOU ARE"}
+          <div className="td-hero-scrim" />
+          <div className="td-hero-inner">
+            <div className="td-hero-top">
+              <span className="td-hero-tag">
+                {quiet ? "Paused" : next ? "Next break" : "Suggested"}
               </span>
               {upcoming && (
-                <span className="overview-next-when">
+                <span className="td-hero-pill td-nums">
                   {quiet
-                    ? "Reminders paused"
+                    ? "Paused"
                     : upcoming.nextAt <= now
                       ? "Due now"
                       : `In ${upcoming.nextAt - now >= 3600000 ? durationClock(upcoming.nextAt - now) : clock(Math.ceil((upcoming.nextAt - now) / 1000))}`}
                 </span>
               )}
             </div>
-            <div className="overview-reset-copy">
-              <h2>{featured?.name ?? "A little space to begin again."}</h2>
-              <p>
-                {featured?.description ??
-                  "Build a routine with a little care for your eyes, body, and breath."}
-              </p>
+
+            <div className="td-hero-body">
+              <h2>{featured?.name ?? "Create your first routine"}</h2>
               {featured && (
-                <div className="overview-reset-meta">
-                  <span>
-                    <Sprout size={13} /> {featured.steps.length} practices
-                  </span>
-                  <span>
-                    <Clock3 size={13} /> {durationLabel(resetSeconds)} +
-                    transitions
-                  </span>
-                </div>
+                <p className="td-hero-meta">
+                  {featured.steps.length} practices ·{" "}
+                  {durationLabel(resetSeconds)}
+                </p>
               )}
             </div>
-            <div className="today-next-bottom">
+
+            <div className="td-hero-actions">
               <button
-                className="button light"
+                className="button td-hero-btn"
                 onClick={() =>
                   featured ? onStart(featured) : onNavigate("routines")
                 }
               >
-                {featured ? (
-                  <>
-                    <Play size={13} fill="currentColor" /> Start routine now
-                  </>
-                ) : (
-                  <>
-                    Create a routine <ArrowRight size={15} />
-                  </>
-                )}
+                <Play size={13} fill="currentColor" />
+                {featured ? "Start" : "Create routine"}
               </button>
-              <div className="overview-reset-secondary">
-                {upcoming && (
-                  <span>
-                    {quiet
-                      ? "Manual breaks are always available"
-                      : whenLabel(upcoming.nextAt, now)}
-                  </span>
-                )}
-                <button
-                  className="text-button"
-                  onClick={() => onNavigate(next ? "reminders" : "routines")}
-                >
-                  {next ? "Your reminder schedule" : "Explore master routines"}
-                  <ArrowUpRight size={14} />
-                </button>
-              </div>
+              <button
+                className="td-hero-link"
+                onClick={() => onNavigate(next ? "reminders" : "routines")}
+              >
+                {next ? "Schedule" : "All routines"} <ArrowUpRight size={14} />
+              </button>
             </div>
           </div>
         </section>
-        <section
-          className="today-fasting-summary"
-          aria-label={showFasting ? "Fasting status" : "Daily check-in"}
-        >
-          <div className="section-heading">
-            <span className="eyebrow">
-              {showFasting ? "YOUR FASTING JOURNAL" : "A MOMENT FOR YOU"}
-            </span>
-            {showFasting ? (
-              <Moon size={18} strokeWidth={1.3} />
-            ) : (
-              <Heart size={18} strokeWidth={1.3} />
-            )}
-          </div>
-          {showFasting ? (
-            <>
-              <div className="overview-fast-body">
-                <div
-                  className={`mini-fast-dial${stopwatch ? " is-stopwatch" : ""}`}
-                >
-                  <svg viewBox="0 0 160 160" aria-hidden="true">
-                    <circle cx="80" cy="80" r="65" />
-                    {progress !== null && (
-                      <circle
-                        cx="80"
-                        cy="80"
-                        r="65"
-                        strokeDasharray={408.4}
-                        strokeDashoffset={408.4 * (1 - progress)}
-                      />
-                    )}
-                  </svg>
-                  <div>
-                    {fast.started === null ? (
-                      <Moon size={30} strokeWidth={1} />
-                    ) : (
-                      <strong data-testid="overview-fast-clock">
-                        {durationClock(
-                          stopwatch
-                            ? Math.floor(elapsed / 1000) * 1000
-                            : remaining!,
-                        )}
-                      </strong>
-                    )}
-                    <span>
-                      {fast.started === null
-                        ? "At your own pace"
-                        : stopwatch
-                          ? "time fasted"
-                          : reached
-                            ? "target reached"
-                            : "remaining"}
-                    </span>
-                  </div>
-                </div>
-                <div className="overview-fast-copy">
-                  <h2>
-                    {fast.started === null
-                      ? "A window, on your terms."
-                      : stopwatch
-                        ? "Stopwatch running."
-                        : reached
-                          ? "Your window is complete."
-                          : "A little time for yourself."}
-                  </h2>
-                  <p>
-                    {fast.started === null
-                      ? "Count up freely, or choose a target. Your journal keeps the rhythm."
-                      : stopwatch
-                        ? "No target set. Your time keeps counting."
-                        : `${fast.target}-hour countdown · End whenever you choose.`}
-                  </p>
-                  {phase && (
-                    <div className="overview-fast-phase">
-                      <span>ELAPSED-TIME ESTIMATE · {phase.range}</span>
-                      <strong>{phase.title}</strong>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className="today-fast-times">
-                <div>
-                  <span>Fasted</span>
-                  <strong>{hoursAndMinutes(elapsed)}</strong>
-                </div>
-                <div>
-                  <span>{stopwatch ? "Target" : "Remaining"}</span>
-                  <strong>
-                    {stopwatch
-                      ? "No target"
-                      : fast.started === null
-                        ? "Not started"
-                        : hoursAndMinutes(remaining!)}
-                  </strong>
-                </div>
-              </div>
-              <button
-                className="text-button overview-panel-link"
-                onClick={() => onNavigate("fasting")}
-              >
-                {fast.started === null
-                  ? "Open fasting journal"
-                  : "View your fast"}
-                <ArrowUpRight size={15} />
-              </button>
-            </>
-          ) : (
-            <div className="overview-checkin-empty">
-              <img
-                src="/sketches/breathing.png"
-                alt=""
-                width="155"
-                height="150"
-              />
-              <h2>How are you, today?</h2>
-              <p>
-                {mood
-                  ? moodLabels[mood - 1]
-                  : "A quiet moment to check in with yourself."}
-              </p>
-              <button
-                className="text-button"
-                onClick={() => onNavigate("wellbeing")}
-              >
-                Daily wellbeing <ArrowRight size={15} />
-              </button>
-            </div>
-          )}
-        </section>
-      </div>
-      <div className="overview-core-grid">
+
         <HabitOverview
           habits={habits}
           logs={habitLogs}
@@ -465,24 +305,23 @@ export default function TodayOverview({
           onToggle={onHabitToggle}
           onOpen={() => onNavigate("habits")}
         />
-        <section className="today-routine-list">
-          <div className="overview-section-heading">
-            <div>
-              <span className="eyebrow">
-                A LITTLE STRUCTURE, A LITTLE SPACE
-              </span>
-              <h2>Today’s routines.</h2>
-            </div>
+      </div>
+
+      {/* Middle split: Schedule + Daily note */}
+      <div className="td-grid-mid">
+        <section className="td-card" aria-labelledby="td-schedule-title">
+          <div className="td-card-head">
+            <h2 id="td-schedule-title">Schedule</h2>
             <button
-              className="text-button"
+              className="td-link"
               onClick={() => onNavigate("reminders")}
             >
               Manage <ArrowUpRight size={14} />
             </button>
           </div>
           {todayScheduled.length ? (
-            <div className="overview-agenda">
-              {todayScheduled.map((reminder, position) => {
+            <div className="td-schedule">
+              {todayScheduled.map((reminder, i) => {
                 const routine = routines.find(
                   (item) => item.id === reminder.routineId,
                 )!;
@@ -490,259 +329,340 @@ export default function TodayOverview({
                   (item) => item.routineId === routine.id,
                 ).length;
                 return (
-                  <article
-                    className={`today-routine-row${position === 0 ? " is-next" : ""}`}
+                  <div
+                    className={`td-schedule-row${i === 0 ? " is-next" : ""}`}
                     key={reminder.id}
                   >
-                    <div className="overview-agenda-time">
-                      <span>
-                        {quiet
-                          ? "Paused"
-                          : reminder.nextAt <= now
-                            ? "Due now"
-                            : localDate(new Date(reminder.nextAt)) === dayKey
-                              ? timeOfDay(reminder.nextAt)
-                              : new Date(reminder.nextAt).toLocaleDateString(
-                                  undefined,
-                                  {
-                                    weekday: "short",
-                                    month: "short",
-                                    day: "numeric",
-                                  },
-                                )}
-                      </span>
-                      <i />
-                    </div>
-                    <div>
+                    <span className="td-schedule-time td-nums">
+                      {quiet
+                        ? "Paused"
+                        : reminder.nextAt <= now
+                          ? "Now"
+                          : localDate(new Date(reminder.nextAt)) === dayKey
+                            ? timeOfDay(reminder.nextAt)
+                            : whenLabel(reminder.nextAt, now)}
+                    </span>
+                    <div className="td-schedule-info">
                       <strong>{routine.name}</strong>
                       <span>
                         {durationLabel(
-                          routine.steps.reduce(
-                            (sum, step) => sum + step.seconds,
-                            0,
-                          ),
-                        )}{" "}
-                        ·{" "}
+                          routine.steps.reduce((s, step) => s + step.seconds, 0),
+                        )}
+                        {" · "}
                         {reminder.mode === "interval"
                           ? `Every ${reminder.interval} min`
-                          : `At ${reminder.time}`}
+                          : reminder.time}
+                        {count > 0 ? ` · Done ${count}×` : ""}
                       </span>
-                      <small>
-                        {count
-                          ? `${count} completed today`
-                          : quiet
-                            ? "Reminder paused"
-                            : `Next: ${whenLabel(reminder.nextAt, now)}`}
-                      </small>
                     </div>
                     <button
                       className="icon-button"
                       aria-label={`Start ${routine.name}`}
                       onClick={() => onStart(routine)}
                     >
-                      <Play size={15} />
+                      <Play size={14} />
                     </button>
-                  </article>
+                  </div>
                 );
               })}
             </div>
           ) : (
-            <div className="today-empty">
-              <Sprout size={28} strokeWidth={1} />
-              <div>
-                <h3>A little room in your day.</h3>
-                <p>No routine reminders set for today.</p>
-                <button
-                  className="text-button"
-                  onClick={() => onNavigate("reminders")}
-                >
-                  Plan your next pause <ArrowRight size={14} />
-                </button>
-              </div>
+            <div className="td-empty">
+              <p>No routines scheduled for today.</p>
+              <button
+                className="button secondary"
+                onClick={() => onNavigate("reminders")}
+              >
+                Add reminder
+              </button>
             </div>
           )}
           {routineDone.length > 0 && (
-            <details className="today-completed">
+            <details className="td-completed">
               <summary>
-                <Check size={13} /> {routineDone.length} routine
-                {routineDone.length === 1 ? "" : "s"} completed today
+                <Check size={13} /> {routineDone.length} completed today
               </summary>
               {routineDone.map((item, i) => (
                 <div key={`${item.at}-${i}`}>
-                  <Check size={13} />
                   <span>
                     {item.routineName ??
-                      routines.find((routine) => routine.id === item.routineId)
-                        ?.name ??
-                      "Saved routine"}
+                      routines.find((r) => r.id === item.routineId)?.name ??
+                      "Routine"}
                   </span>
-                  <small>{timeOfDay(item.at)}</small>
+                  <small className="td-nums">{timeOfDay(item.at)}</small>
                 </div>
               ))}
             </details>
           )}
         </section>
-      </div>
-      <div className="overview-support-grid">
-        <section className="today-next-reminder overview-reminder-panel">
-          <div className="overview-section-heading">
-            <div>
-              <span className="eyebrow">THE OTHER LITTLE THINGS</span>
-              <h2>Gentle reminders.</h2>
-            </div>
-            <Bell size={18} strokeWidth={1.4} />
-          </div>
-          {personalReminders.length ? (
-            <ul className="overview-reminder-list">
-              {personalReminders.slice(0, 3).map((reminder) => (
-                <li key={reminder.id}>
-                  <span className="overview-reminder-dot" />
-                  <div>
-                    <strong>{reminder.title}</strong>
-                    <span>
-                      {quiet
-                        ? "Paused · "
-                        : reminder.when <= now
-                          ? "Due now · "
-                          : ""}
-                      {whenLabel(reminder.when, now)}
-                      {reminder.repeat !== "none"
-                        ? ` · ${reminder.repeat}`
-                        : ""}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>
-              A note to drink water, call home, or make a little room for
-              yourself.
-            </p>
-          )}
-          <button
-            className="text-button overview-panel-link"
-            onClick={() => onNavigate("reminders")}
-          >
-            {personalReminders.length
-              ? `Your reminders${personalReminders.length > 3 ? ` · ${personalReminders.length} total` : ""}`
-              : "Add a personal reminder"}
-            <ArrowUpRight size={14} />
-          </button>
-        </section>
-        <section className="today-notes">
-          <div className="overview-section-heading">
-            <div>
-              <span className="eyebrow">A PLACE TO PUT IT DOWN</span>
-              <h2>
-                <label htmlFor="today-note">A note for today.</label>
-              </h2>
-            </div>
-            <StickyNote size={18} strokeWidth={1.4} />
+
+        <section className="td-card td-note">
+          <div className="td-card-head">
+            <h2>
+              <label htmlFor="today-note">Notes</label>
+            </h2>
+            <span className="td-card-meta td-nums">
+              {note.length} / 2000
+            </span>
           </div>
           <textarea
             id="today-note"
             value={note}
             maxLength={2000}
             onChange={(event) => onNote(event.target.value)}
-            rows={4}
-            placeholder="Something to remember. Something to let go of…"
+            rows={5}
+            placeholder="Write a quick note for today…"
           />
-          <div className="overview-note-footer">
-            <span>
-              <Check size={12} /> Autosaves on this device
-            </span>
-            <span>{note.length} / 2000</span>
-          </div>
+          <span className="td-note-saved">Saved locally</span>
         </section>
-        <section className="overview-wellbeing">
-          <div className="overview-section-heading">
-            <div>
-              <span className="eyebrow">LOOK AFTER THE WHOLE YOU</span>
-              <h2>Your wellbeing.</h2>
-            </div>
-            <Heart size={18} strokeWidth={1.4} />
+      </div>
+
+      {/* Quiet bottom triad: Reminders, Fasting, Wellbeing */}
+      <div className="td-grid-bottom">
+        <button
+          className="td-mini-card"
+          onClick={() => onNavigate("reminders")}
+        >
+          <div className="td-mini-head">
+            <Bell size={15} strokeWidth={1.75} />
+            <span>Reminders</span>
+            <ArrowUpRight size={14} className="td-mini-arrow" />
           </div>
-          <button
-            className="overview-weight-link"
-            onClick={() => onNavigate("weight")}
-          >
-            <span>
-              <Scale size={15} /> Weight journal
-            </span>
-            <div>
-              <strong>
-                {latestWeight
-                  ? displayWeight(latestWeight.weight!).toFixed(1)
-                  : "—"}
-              </strong>
-              {latestWeight && <small>{unit}</small>}
-              <ArrowUpRight size={16} />
-            </div>
-            <p>
-              {latestWeight
-                ? `Last logged ${new Date(`${latestWeight.date}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
-                : "Your first entry starts a little perspective."}
-            </p>
-            {weightChange !== null && (
-              <span className="overview-weight-change">
-                {Math.abs(weightChange) < 0.05
-                  ? "Unchanged"
-                  : `${weightChange > 0 ? "+" : "−"}${Math.abs(weightChange).toFixed(1)} ${unit}`}{" "}
-                since the previous entry
-              </span>
+          <div className="td-mini-row">
+            {personalReminders.length ? (
+              <div className="td-mini-body">
+                <strong>{personalReminders[0].title}</strong>
+                <span>
+                  {whenLabel(personalReminders[0].when, now)}
+                  {personalReminders.length > 1
+                    ? ` · +${personalReminders.length - 1} more`
+                    : ""}
+                </span>
+              </div>
+            ) : (
+              <div className="td-mini-body">
+                <strong>None due</strong>
+                <span>Add a personal reminder</span>
+              </div>
             )}
-          </button>
+            {personalReminders.length > 0 && (
+              <div className="td-rem-timeline" aria-hidden="true">
+                {personalReminders.slice(0, 3).map((r, i) => (
+                  <motion.div
+                    key={r.id}
+                    className={`td-rem-node${i === 0 ? " is-soon" : ""}`}
+                    initial={{ opacity: 0, x: 6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: 0.08 * i,
+                      ease: [0.23, 1, 0.32, 1],
+                    }}
+                  >
+                    <i />
+                    <span>{timeOfDay(r.when)}</span>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </div>
+        </button>
+
+        {showFasting ? (
           <button
-            className="overview-mood-link"
+            className="td-mini-card"
+            onClick={() => onNavigate("fasting")}
+          >
+            <div className="td-mini-head">
+              <Moon size={15} strokeWidth={1.75} />
+              <span>Fasting</span>
+              <ArrowUpRight size={14} className="td-mini-arrow" />
+            </div>
+            <div className="td-mini-row">
+              <div className="td-mini-body">
+                <strong
+                  className="td-nums"
+                  data-testid="overview-fast-clock"
+                >
+                  {fast.started === null
+                    ? "Not started"
+                    : durationClock(
+                        stopwatch
+                          ? Math.floor(elapsed / 1000) * 1000
+                          : remaining!,
+                      )}
+                </strong>
+                <span>
+                  {fast.started === null
+                    ? "Open fasting journal"
+                    : stopwatch
+                      ? `Elapsed · ${phase?.title ?? "Running"}`
+                      : reached
+                        ? `Target reached · ${hoursAndMinutes(elapsed)}`
+                        : `Remaining · ${fast.target}h goal`}
+                </span>
+              </div>
+              <div className="td-mini-ring" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="54" height="54">
+                  <circle
+                    cx="28"
+                    cy="28"
+                    r="23"
+                    fill="none"
+                    stroke="rgba(28, 26, 23, 0.09)"
+                    strokeWidth="4"
+                  />
+                  {fast.started !== null && (
+                    <motion.circle
+                      cx="28"
+                      cy="28"
+                      r="23"
+                      fill="none"
+                      stroke="var(--accent)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                      transform="rotate(-90 28 28)"
+                      initial={{ pathLength: 0 }}
+                      animate={{
+                        pathLength: stopwatch
+                          ? Math.min(1, elapsed / (24 * 3600000))
+                          : Math.min(1, Math.max(0.03, progress ?? 0)),
+                      }}
+                      transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
+                    />
+                  )}
+                </svg>
+                <span className="td-nums">
+                  {fast.started === null
+                    ? "—"
+                    : stopwatch
+                      ? `${Math.floor(elapsed / 3600000)}h`
+                      : `${Math.round((progress ?? 0) * 100)}%`}
+                </span>
+              </div>
+            </div>
+          </button>
+        ) : (
+          <button
+            className="td-mini-card"
             onClick={() => onNavigate("wellbeing")}
           >
-            <span>
-              <Leaf size={14} />{" "}
-              {mood ? moodLabels[mood - 1] : "How are you feeling?"}
-              <small>
-                {mood ? "Today’s check-in" : "Make a little time to check in"}
-              </small>
-            </span>
-            <ArrowUpRight size={15} />
+            <div className="td-mini-head">
+              <Heart size={15} strokeWidth={1.75} />
+              <span>Mood</span>
+              <ArrowUpRight size={14} className="td-mini-arrow" />
+            </div>
+            <div className="td-mini-row">
+              <div className="td-mini-body">
+                <strong>{mood ? moodLabels[mood - 1] : "Not logged"}</strong>
+                <span>Log today’s check-in</span>
+              </div>
+              <div className="td-mood-bars" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((lvl) => (
+                  <motion.span
+                    key={lvl}
+                    className={mood && lvl <= mood ? "is-active" : ""}
+                    style={{ height: `${10 + lvl * 6}px` }}
+                    initial={{ scaleY: 0 }}
+                    animate={{ scaleY: 1 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: 0.05 * lvl,
+                      ease: [0.23, 1, 0.32, 1],
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
           </button>
-        </section>
-      </div>
-      <section
-        className="overview-libraries"
-        aria-labelledby="overview-libraries-title"
-      >
-        <div className="overview-section-heading">
-          <div>
-            <span className="eyebrow">FIND A LITTLE SPACE, YOUR WAY</span>
-            <h2 id="overview-libraries-title">
-              A pause for every part of you.
-            </h2>
+        )}
+
+        <button
+          className="td-mini-card"
+          onClick={() => onNavigate(latestWeight ? "weight" : "wellbeing")}
+        >
+          <div className="td-mini-head">
+            <Scale size={15} strokeWidth={1.75} />
+            <span>Weight</span>
+            <ArrowUpRight size={14} className="td-mini-arrow" />
           </div>
-          <button
-            className="text-button"
-            onClick={() => onNavigate("routines")}
-          >
-            Master routines <ArrowUpRight size={14} />
-          </button>
-        </div>
-        <div className="overview-library-links">
-          {libraries.map(({ page, title, detail, icon: Icon }) => (
-            <button key={page} onClick={() => onNavigate(page)}>
-              <Icon size={23} strokeWidth={1.2} />
+          <div className="td-mini-row">
+            <div className="td-mini-body">
+              <strong className="td-nums">
+                {latestWeight
+                  ? `${displayWeight(latestWeight.weight!).toFixed(1)} ${unit}`
+                  : "No entries"}
+              </strong>
               <span>
-                <strong>{title}</strong>
-                <small>{detail}</small>
+                {weightChange !== null
+                  ? `${weightChange > 0 ? "+" : ""}${weightChange.toFixed(1)} ${unit} since last`
+                  : mood
+                    ? `Mood: ${moodLabels[mood - 1]}`
+                    : "Track weight or mood"}
               </span>
-              <ArrowUpRight size={15} />
-            </button>
-          ))}
-        </div>
-      </section>
-      <div className="overview-closing">
-        <Leaf size={14} strokeWidth={1.3} />
-        <span>A pause is part of your day. You don’t have to earn it.</span>
+            </div>
+            {weightSpark && (
+              <svg
+                className="td-mini-spark"
+                viewBox={`0 0 ${weightSpark.w} ${weightSpark.h}`}
+                width={weightSpark.w}
+                height={weightSpark.h}
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="tdWeightFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#2c5b43" stopOpacity="0.2" />
+                    <stop offset="100%" stopColor="#2c5b43" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <motion.path
+                  d={weightSpark.area}
+                  fill="url(#tdWeightFill)"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.7, delay: 0.15 }}
+                />
+                <motion.path
+                  d={weightSpark.line}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.85, ease: [0.23, 1, 0.32, 1] }}
+                />
+                <motion.circle
+                  cx={weightSpark.last.x}
+                  cy={weightSpark.last.y}
+                  r="3.2"
+                  fill="var(--accent)"
+                  stroke="#ffffff"
+                  strokeWidth="1.5"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.25, delay: 0.75 }}
+                />
+              </svg>
+            )}
+          </div>
+        </button>
       </div>
+
+      {/* Compact practice shortcuts */}
+      <nav className="td-quick-links" aria-label="Quick practices">
+        {quickLibraries.map(({ page, title, icon: Icon }) => (
+          <button key={page} onClick={() => onNavigate(page)}>
+            <Icon size={15} strokeWidth={1.75} />
+            <span>{title}</span>
+          </button>
+        ))}
+        <button onClick={() => onNavigate("routines")}>
+          <Clock3 size={15} strokeWidth={1.75} />
+          <span>All routines</span>
+        </button>
+      </nav>
     </div>
   );
 }

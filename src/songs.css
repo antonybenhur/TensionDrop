@@ -7,10 +7,10 @@
   gap: 7px 9px;
   font-size: 12px;
   margin-top: 16px;
-  color: #c8d8b7;
+  color: #1c1a17;
 }
 .song-name-field span {
-  color: #9bad8a;
+  color: #4f554f;
 }
 .song-name-field input {
   grid-column: 1/-1;
@@ -22,8 +22,8 @@
   width: 100%;
   max-width: 720px;
   padding: 24px;
-  background: #1d281e;
-  border: 1px solid #495d3c;
+  background: #f6f4ef;
+  border: 1px solid #e2ded5;
   border-radius: 9px;
 }
 .song-current-heading {
@@ -66,7 +66,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-top: 1px solid #3c4b30;
+  border-top: 1px solid #e2ded5;
   padding-top: 30px;
   margin-top: 8px;
 }
@@ -80,7 +80,7 @@
 }
 .song-library-heading > span {
   font-size: 12px;
-  color: #b6cba0;
+  color: #4f554f;
   white-space: nowrap;
 }
 .song-library-list {
@@ -93,15 +93,15 @@
   grid-template-columns: 38px minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
-  border-bottom: 1px solid #354730;
+  border-bottom: 1px solid #e2ded5;
   padding: 20px 12px;
   min-width: 0;
 }
 .song-library-list > li.selected {
-  background: #23301f;
+  background: #f1eee8;
 }
 .song-library-mark {
-  color: #bdd1a6;
+  color: #4f554f;
 }
 .song-library-copy {
   min-width: 0;
@@ -118,12 +118,12 @@
   text-overflow: ellipsis;
 }
 .song-library-copy input:hover {
-  border-color: #4e6540;
+  border-color: #e2ded5;
 }
 .song-library-copy small {
   display: block;
   font-size: 11px;
-  color: #acbf99;
+  color: #4f554f;
   margin-top: 5px;
 }
 .song-library-actions {
@@ -137,29 +137,29 @@
   min-height: 40px;
 }
 .song-library-actions .icon-button {
-  color: #afc39b;
+  color: #4f554f;
 }
 .song-library-empty {
   padding: 38px 0;
-  color: #adc49a;
+  color: #4f554f;
 }
 .song-library-empty p {
   font-size: 18px;
-  color: #e0e8d6;
+  color: #1c1a17;
   margin: 17px 0 10px;
 }
 .song-library-empty span,
 .song-library-note {
   font-size: 12px;
   line-height: 1.8;
-  color: #aebe9d;
+  color: #4f554f;
 }
 .song-library-undo {
   display: flex;
   gap: 20px;
   align-items: center;
   padding: 14px 0;
-  color: #c7d7b5;
+  color: #1c1a17;
   font-size: 13px;
 }
 .song-library-undo .text-button {

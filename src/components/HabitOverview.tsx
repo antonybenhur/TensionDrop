@@ -1,12 +1,5 @@
-// Each seven-day history belongs to its own habit.
-import {
-  ArrowRight,
-  Check,
-  Circle,
-  ListChecks,
-  Minus,
-  Sprout,
-} from "lucide-react";
+// Clean daily habit checklist with per-habit 7-day history dots.
+import { ArrowUpRight, Check, Circle, Minus } from "lucide-react";
 import { useMemo, type CSSProperties } from "react";
 import {
   habitColors,
@@ -46,29 +39,28 @@ export default function HabitOverview({
     [today],
   );
   const summary = habitDaySummary(due, index, today);
+
   return (
-    <section className="today-habits" aria-labelledby="today-habits-title">
-      <div className="section-heading">
-        <span className="eyebrow">
-          <ListChecks size={14} /> LITTLE THINGS, DONE OFTEN
-        </span>
-        <button className="text-button" onClick={onOpen}>
-          Habits & heatmaps <ArrowRight size={14} />
+    <section className="td-card td-habits" aria-labelledby="today-habits-title">
+      <div className="td-card-head">
+        <div>
+          <h2 id="today-habits-title">Habits</h2>
+          {due.length > 0 && (
+            <span className="td-card-meta">
+              {summary.done}/{summary.due} done
+              {summary.skipped ? ` · ${summary.skipped} skipped` : ""}
+            </span>
+          )}
+        </div>
+        <button className="td-link" onClick={onOpen}>
+          All habits <ArrowUpRight size={14} />
         </button>
       </div>
-      <div className="today-habit-title">
-        <h2 id="today-habits-title">Your habits, today.</h2>
-        {due.length > 0 && (
-          <span>
-            {summary.done} / {summary.due} done
-            {summary.skipped ? ` · ${summary.skipped} skipped` : ""}
-          </span>
-        )}
-      </div>
+
       {due.length ? (
         <>
           <div
-            className="overview-habit-progress"
+            className="td-progress"
             role="progressbar"
             aria-label="Today's habit completion"
             aria-valuemin={0}
@@ -82,11 +74,8 @@ export default function HabitOverview({
               }}
             />
           </div>
-          <div className="overview-habit-list-heading">
-            <span>A little consistency</span>
-            <span>Past 7 days</span>
-          </div>
-          <div className="today-habit-checklist">
+
+          <div className="td-habit-list">
             {due.slice(0, 5).map((habit) => {
               const entry = index.get(habitLogKey(habit.id, today));
               const week = days.map((date) => {
@@ -107,7 +96,7 @@ export default function HabitOverview({
               return (
                 <div
                   key={habit.id}
-                  className="overview-habit-row"
+                  className="td-habit-row"
                   style={
                     {
                       "--habit-color": habitColors[habit.color],
@@ -115,31 +104,29 @@ export default function HabitOverview({
                   }
                 >
                   <button
-                    className={entry?.status === "done" ? "is-done" : ""}
+                    className={`td-habit-toggle${entry?.status === "done" ? " is-done" : ""}`}
                     role="checkbox"
                     aria-checked={entry?.status === "done"}
                     onClick={() => onToggle(habit.id, today)}
                     aria-label={`${habit.name}, today${entry?.status === "skipped" ? ", skipped" : ""}`}
                   >
-                    <span className="overview-habit-check">
+                    <span className="td-habit-check">
                       {entry?.status === "done" ? (
-                        <Check size={14} />
+                        <Check size={12} strokeWidth={2.6} />
                       ) : entry?.status === "skipped" ? (
-                        <Minus size={14} />
+                        <Minus size={12} strokeWidth={2.4} />
                       ) : (
-                        <Circle size={13} />
+                        <Circle size={13} strokeWidth={1.6} />
                       )}
                     </span>
-                    <span className="overview-habit-name">
+                    <span className="td-habit-name">
                       {habit.name}
                       {habit.priority && <small>Priority</small>}
-                      {entry?.status === "skipped" && (
-                        <small>Skipped for today</small>
-                      )}
+                      {entry?.status === "skipped" && <small>Skipped</small>}
                     </span>
                   </button>
                   <div
-                    className="overview-habit-week"
+                    className="td-habit-week"
                     role="img"
                     aria-label={`${habit.name}, last seven days: ${week.map((day) => `${habitDayLabel(day.date)}, ${day.state}`).join("; ")}`}
                   >
@@ -156,39 +143,22 @@ export default function HabitOverview({
               );
             })}
           </div>
-          <div className="overview-habit-footer">
-            <span>
-              <i /> Completed
-            </span>
-            <span>Days off and skips stay neutral</span>
-            {due.length > 5 && (
-              <button className="text-button" onClick={onOpen}>
-                View {due.length - 5} more <ArrowRight size={13} />
-              </button>
-            )}
-          </div>
+          {due.length > 5 && (
+            <button className="td-link td-habit-more" onClick={onOpen}>
+              View {due.length - 5} more
+            </button>
+          )}
         </>
       ) : (
-        <div className="overview-habit-empty">
-          <Sprout size={27} strokeWidth={1.1} />
-          <div>
-            <h3>
-              {habits.some((habit) => !habit.archived)
-                ? "A little room to rest."
-                : "Start with one small thing."}
-            </h3>
-            <p>
-              {habits.some((habit) => !habit.archived)
-                ? "No habits are scheduled for today. Your progress is waiting in your journal."
-                : "Choose something that matters to you. We’ll keep a quiet record of the days you show up."}
-            </p>
-            <button className="text-button" onClick={onOpen}>
-              {habits.length
-                ? "Open your habit journal"
-                : "Create your first habit"}{" "}
-              <ArrowRight size={14} />
-            </button>
-          </div>
+        <div className="td-empty">
+          <p>
+            {habits.some((habit) => !habit.archived)
+              ? "Nothing scheduled for today."
+              : "Track daily habits and see your consistency over time."}
+          </p>
+          <button className="button secondary" onClick={onOpen}>
+            {habits.length ? "Manage habits" : "New habit"}
+          </button>
         </div>
       )}
     </section>

@@ -17,7 +17,7 @@
   margin: 24px 14px 10px;
   font-size: 9px;
   letter-spacing: 1.7px;
-  color: #a1b293;
+  color: #4f554f;
 }
 .sidebar .sidebar-pause {
   margin-top: 26px;
@@ -60,10 +60,10 @@
 .library-hero h1 em {
   font-weight: 450;
   font-style: normal;
-  color: #c0d6a2;
+  color: #4f554f;
 }
 .library-hero > div > p {
-  color: #afbea6;
+  color: #4f554f;
   font-size: 14px;
   line-height: 1.9;
   max-width: 490px;
@@ -81,17 +81,17 @@
   flex-wrap: wrap;
   gap: 8px 20px;
   font-size: 10px;
-  color: #bbccac;
+  color: #4f554f;
   margin-top: 25px;
 }
 .library-hero-meta > span + span:before {
   content: "·";
   padding-right: 20px;
-  color: #7b906c;
+  color: #636862;
 }
 .library-builder-invite {
   padding: 22px 0;
-  border-block: 1px solid #3a4734;
+  border-block: 1px solid #e2ded5;
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -127,25 +127,25 @@
   padding: 8px 13px;
   border: 1px solid transparent;
   border-radius: 5px;
-  color: #b5c2aa;
+  color: #4f554f;
 }
 .library-filters button[aria-pressed="true"] {
-  border-color: #64764f;
-  color: #d5e5c2;
-  background: #2b3625;
+  border-color: #cfd3cc;
+  color: #1c1a17;
+  background: #f1eee8;
 }
 .library-filters button:hover {
-  background: #293223;
+  background: #f1eee8;
 }
 .library-search {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #3b4836;
-  background: #18201a;
+  border: 1px solid #e2ded5;
+  background: #f6f4ef;
   border-radius: 6px;
   padding: 0 12px;
-  color: #a4b494;
+  color: #4f554f;
   min-width: 190px;
 }
 .library-search input {
@@ -168,26 +168,26 @@
 }
 .practice-card {
   min-width: 0;
-  border: 1px solid #34412f;
+  border: 1px solid #e2ded5;
   border-radius: 9px;
   overflow: hidden;
-  background: #1c251d;
+  background: #f6f4ef;
   transition: border-color 0.2s;
 }
 .practice-card:hover {
-  border-color: #72845b;
+  border-color: #cfd3cc;
 }
 .practice-art {
   height: 190px;
   position: relative;
   overflow: hidden;
-  background: #273124;
+  background: #f1eee8;
 }
 .library-movement .practice-art {
-  background: #323426;
+  background: #f1eee8;
 }
 .library-breathing .practice-art {
-  background: #22332d;
+  background: #f1eee8;
 }
 .practice-art > img {
   width: 100%;
@@ -206,27 +206,27 @@
   top: 18px;
   font-size: 10px;
   letter-spacing: 2px;
-  color: #c1cfae;
+  color: #4f554f;
 }
 .practice-line-art {
   height: 100%;
   display: grid;
   place-items: center;
-  color: #b7c69e;
+  color: #4f554f;
   position: relative;
 }
 .practice-line-art > span {
   position: absolute;
   width: 130px;
   height: 130px;
-  border: 1px solid #b5c99b24;
+  border: 1px solid #d8d3c9;
   border-radius: 50%;
 }
 .practice-line-art > span:after {
   content: "";
   position: absolute;
   inset: -24px;
-  border: 1px solid #b5c99b14;
+  border: 1px solid #d8d3c9;
   border-radius: 50%;
 }
 .practice-card-copy {
@@ -237,7 +237,7 @@
   justify-content: space-between;
   gap: 10px;
   font-size: 10px;
-  color: #bbcca8;
+  color: #4f554f;
   letter-spacing: 0.4px;
 }
 .practice-meta > span:last-child {
@@ -254,7 +254,7 @@
   letter-spacing: -0.025em;
 }
 .practice-card p {
-  color: #afbea6;
+  color: #4f554f;
   font-size: 12px;
   line-height: 1.9;
   min-height: 45px;
@@ -269,7 +269,7 @@
   font-size: 11px;
 }
 .practice-actions .icon-button {
-  border: 1px solid #43543a;
+  border: 1px solid #e2ded5;
   border-radius: 50%;
   width: 33px;
   height: 33px;
@@ -282,12 +282,12 @@
 .library-care-note {
   display: flex;
   gap: 13px;
-  color: #acbca0;
+  color: #4f554f;
   padding: 27px 0;
   font-size: 11px;
   line-height: 1.9;
   margin-top: 14px;
-  border-top: 1px solid #303e2b;
+  border-top: 1px solid #e2ded5;
 }
 .library-care-note svg {
   margin-top: 3px;
@@ -306,19 +306,19 @@
 }
 .library-empty p {
   margin: 15px;
-  color: #aab99f;
+  color: #4f554f;
 }
 .practice-preview ol {
   padding-left: 22px;
   display: grid;
   gap: 18px;
-  color: #d6e1cd;
+  color: #1c1a17;
   font-size: 14px;
   line-height: 1.8;
 }
 .practice-preview-note {
   font-size: 12px;
-  color: #b3c3a5;
+  color: #4f554f;
   line-height: 1.8;
   margin-block: 24px;
 }
@@ -340,7 +340,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  border-bottom: 1px solid #6e80545c;
+  border-bottom: 1px solid #cfd3cc;
 }
 .master-hero-art img {
   width: 100%;
@@ -357,10 +357,10 @@
   font-style: normal;
   font-size: 23px;
   line-height: 1.1;
-  color: #c6d6b1;
+  color: #4f554f;
 }
 .master-schedule-strip {
-  border-block: 1px solid #414d36;
+  border-block: 1px solid #e2ded5;
   padding: 22px 0;
   display: flex;
   gap: 20px;
@@ -379,7 +379,7 @@
 }
 .schedule-title p {
   font-size: 10px;
-  color: #b1c0a6;
+  color: #4f554f;
   line-height: 1.7;
   margin-top: 5px;
 }
@@ -389,18 +389,18 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  color: #c5d6af;
-  background: #2b3626;
-  border: 1px solid #43543a;
+  color: #4f554f;
+  background: #f1eee8;
+  border: 1px solid #e2ded5;
   flex-shrink: 0;
 }
 .category-mark.movement {
-  color: #d0c69e;
-  background: #343529;
+  color: #575148;
+  background: #f1eee8;
 }
 .category-mark.breathing {
-  color: #b1cec4;
-  background: #25372f;
+  color: #4f554f;
+  background: #f1eee8;
 }
 .master-schedule-controls {
   display: flex;
@@ -415,12 +415,12 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  color: #b4c2a9;
+  color: #4f554f;
   font-size: 11px;
 }
 .master-schedule-controls select {
   font-size: 11px;
-  background: #1d271d;
+  background: #f6f4ef;
   padding: 8px 10px;
 }
 .studio-section-heading {
@@ -443,7 +443,7 @@
 .studio-section-heading > span,
 .studio-section-heading > .text-button {
   font-size: 11px;
-  color: #b1c2a4;
+  color: #4f554f;
 }
 .master-routine-grid {
   display: grid;
@@ -451,8 +451,8 @@
   gap: 21px;
 }
 .master-routine-card {
-  background: #222d20;
-  border: 1px solid #3f4c34;
+  background: #f1eee8;
+  border: 1px solid #e2ded5;
   border-radius: 8px;
   padding: 22px;
   min-width: 0;
@@ -461,15 +461,15 @@
   transition: border-color 0.2s;
 }
 .master-routine-card:hover {
-  border-color: #7a8b60;
+  border-color: #cfd3cc;
 }
 .master-variant-1 {
-  background: #202d28;
-  border-color: #394b3f;
+  background: #f1eee8;
+  border-color: #e2ded5;
 }
 .master-variant-2 {
-  background: #2b2d22;
-  border-color: #4b4d37;
+  background: #f1eee8;
+  border-color: #e2ded5;
 }
 .master-card-top {
   display: flex;
@@ -484,7 +484,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  color: #bccca7;
+  color: #4f554f;
 }
 .master-card-top .icon-button {
   width: 28px;
@@ -495,7 +495,7 @@
   align-items: center;
   gap: 12px;
   margin: 25px 0 27px;
-  color: #c1d3a6;
+  color: #4f554f;
 }
 .master-category-trail > span {
   display: flex;
@@ -505,7 +505,7 @@
 .master-category-trail i {
   width: 13px;
   height: 1px;
-  background: #81966b;
+  background: #eef2ee;
 }
 .master-routine-card h3 {
   font-family: var(--display);
@@ -518,7 +518,7 @@
 .master-routine-card > p {
   font-size: 12px;
   line-height: 1.9;
-  color: #b5c3aa;
+  color: #4f554f;
   margin-bottom: 22px;
   min-height: 46px;
 }
@@ -527,8 +527,8 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 10px;
-  color: #bacba7;
-  border-top: 1px solid #81976b30;
+  color: #4f554f;
+  border-top: 1px solid #cfd3cc;
   padding-top: 18px;
   margin-top: auto;
 }
@@ -546,28 +546,28 @@
 .master-card-actions .icon-button {
   width: 34px;
   height: 34px;
-  border: 1px solid #566747;
+  border: 1px solid #cfd3cc;
   border-radius: 5px;
 }
 .saved-routine-empty {
   display: flex;
   align-items: center;
   gap: 22px;
-  border-block: 1px solid #34432e;
+  border-block: 1px solid #e2ded5;
   padding: 28px 20px;
-  color: #b4c99f;
+  color: #4f554f;
 }
 .saved-routine-empty h3 {
   font-family: var(--display);
   font-size: 27px;
   font-weight: 450;
-  color: #dee5d4;
+  color: #1c1a17;
 }
 .saved-routine-empty p {
   font-size: 12px;
   margin-top: 7px;
   line-height: 1.8;
-  color: #adbea1;
+  color: #4f554f;
 }
 .saved-routine-empty .text-button {
   margin-left: auto;
@@ -578,7 +578,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 30px 0;
-  color: #b3c6a0;
+  color: #4f554f;
   font-size: 11px;
 }
 .studio-footer > span {
@@ -609,7 +609,7 @@
 }
 .studio-heading p {
   font-size: 13px;
-  color: #b2c1a8;
+  color: #4f554f;
   line-height: 1.8;
 }
 .studio-heading > .button {
@@ -634,7 +634,7 @@
 }
 .exercise-picker > .section-heading > span {
   font-size: 10px;
-  color: #b6c7a5;
+  color: #4f554f;
 }
 .exercise-picker > .library-search {
   margin-block: 20px 14px;
@@ -649,14 +649,14 @@
 .picker-list {
   max-height: 600px;
   overflow-y: auto;
-  border-top: 1px solid #3a4a30;
+  border-top: 1px solid #e2ded5;
 }
 .picker-row {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 15px 5px;
-  border-bottom: 1px solid #303d2b;
+  border-bottom: 1px solid #e2ded5;
 }
 .picker-row > div {
   min-width: 0;
@@ -669,21 +669,21 @@
 }
 .picker-row > div > span {
   font-size: 10px;
-  color: #adbe9d;
+  color: #4f554f;
   display: block;
   margin-top: 5px;
 }
 .picker-row > .icon-button {
   margin-left: auto;
   flex-shrink: 0;
-  border: 1px solid #4b603c;
+  border: 1px solid #e2ded5;
   border-radius: 50%;
   width: 31px;
   height: 31px;
 }
 .routine-composer {
-  background: #1d271d;
-  border: 1px solid #3d4d32;
+  background: #f6f4ef;
+  border: 1px solid #e2ded5;
   border-radius: 8px;
   min-width: 0;
   padding: 25px;
@@ -692,17 +692,17 @@
   display: block;
   font-size: 9px;
   letter-spacing: 1.3px;
-  color: #b5c9a1;
+  color: #4f554f;
 }
 .composer-title input {
   display: block;
   width: 100%;
   border: 0;
   border-radius: 0;
-  border-bottom: 1px solid #455738;
+  border-bottom: 1px solid #e2ded5;
   background: transparent;
   padding: 12px 0;
-  color: #e4ebda;
+  color: #1c1a17;
 }
 .composer-title label:first-child input {
   font-family: var(--display);
@@ -725,7 +725,7 @@
   gap: 10px;
   margin-block: 23px;
   font-size: 10px;
-  color: #bfd0ac;
+  color: #4f554f;
 }
 .composer-summary > span {
   display: flex;
@@ -737,8 +737,8 @@
   place-items: center;
   padding: 40px 20px;
   text-align: center;
-  border: 1px dashed #526942;
-  color: #c2d5ad;
+  border: 1px dashed #cfd3cc;
+  color: #4f554f;
 }
 .composer-empty h3 {
   font-family: var(--display);
@@ -760,8 +760,8 @@
 }
 .composer-steps > li {
   padding: 16px;
-  background: #253121;
-  border: 1px solid #3c4b33;
+  background: #f1eee8;
+  border: 1px solid #e2ded5;
   border-radius: 5px;
 }
 .composer-step-main {
@@ -772,7 +772,7 @@
 .step-number {
   font-family: var(--display);
   font-size: 23px;
-  color: #b4cba0;
+  color: #4f554f;
   min-width: 25px;
 }
 .step-category {
@@ -780,7 +780,7 @@
   align-items: center;
   gap: 6px;
   font-size: 9px;
-  color: #b5caa0;
+  color: #4f554f;
 }
 .composer-step-main h3 {
   font-weight: 450;
@@ -790,7 +790,7 @@
 }
 .composer-step-main > .icon-button {
   margin-left: auto;
-  color: #b2c49f;
+  color: #4f554f;
 }
 .composer-step-controls {
   display: flex;
@@ -801,7 +801,7 @@
 }
 .composer-step-controls label {
   font-size: 10px;
-  color: #b4c7a0;
+  color: #4f554f;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -809,7 +809,7 @@
 .composer-step-controls select {
   font-size: 10px;
   padding: 5px 8px;
-  border-color: #4b603c;
+  border-color: #e2ded5;
 }
 .composer-step-controls > div {
   display: flex;
@@ -820,7 +820,7 @@
   height: 30px;
 }
 .routine-music {
-  border-block: 1px solid #45563a;
+  border-block: 1px solid #e2ded5;
   margin-top: 25px;
 }
 .routine-music summary {
@@ -829,7 +829,7 @@
   align-items: center;
   gap: 12px;
   padding: 20px 0;
-  color: #cfdfba;
+  color: #1c1a17;
   font-size: 12px;
 }
 .routine-music summary > span {
@@ -838,7 +838,7 @@
 .routine-music summary small {
   display: block;
   font-size: 9px;
-  color: #aebe9c;
+  color: #4f554f;
   margin-top: 5px;
 }
 .routine-music > div {
@@ -847,7 +847,7 @@
 .routine-music label {
   display: block;
   font-size: 10px;
-  color: #c0d1ad;
+  color: #4f554f;
   line-height: 1.8;
 }
 .routine-music input[type="url"] {
@@ -876,11 +876,11 @@
 .routine-music p {
   font-size: 10px;
   line-height: 1.8;
-  color: #acbf9a;
+  color: #4f554f;
   margin-top: 16px;
 }
 .builder-error {
-  color: #eed0b0;
+  color: #9e4f2f;
   font-size: 12px;
   line-height: 1.7;
   margin-top: 15px;
@@ -894,7 +894,7 @@
 }
 .builder-footer > span {
   font-size: 10px;
-  color: #b7c9a6;
+  color: #4f554f;
 }
 .builder-footer .button {
   font-size: 12px;
@@ -904,11 +904,11 @@
   align-items: center;
   gap: 18px;
   padding: 22px;
-  border: 1px solid #485a3b;
-  background: #232e20;
+  border: 1px solid #e2ded5;
+  background: #f1eee8;
   border-radius: 7px;
   margin-bottom: 25px;
-  color: #c3d5ac;
+  color: #4f554f;
 }
 .reminders-master-notice strong {
   font-size: 13px;
@@ -917,7 +917,7 @@
   font-size: 11px;
   line-height: 1.8;
   margin-top: 6px;
-  color: #b0c29f;
+  color: #4f554f;
 }
 .reminders-master-notice .text-button {
   margin-left: auto;
@@ -1025,7 +1025,7 @@
 }
 .practice-preparation > p {
   font-size: 11px;
-  color: #b6cba2;
+  color: #4f554f;
   line-height: 1.8;
   max-width: 530px;
   margin: 15px 0 24px;
@@ -1045,7 +1045,7 @@
   position: absolute;
   width: 75px;
   height: 75px;
-  border: 1px solid #a5bc7f;
+  border: 1px solid #d8d3c9;
   border-radius: 50%;
 }
 .preparation-emblem > span:nth-child(2) {
@@ -1081,13 +1081,13 @@
 }
 .master-practice-visual .eyebrow {
   font-size: 9px;
-  color: #b6cba0;
+  color: #4f554f;
 }
 .master-practice-visual p {
   font-family: var(--display);
   font-size: 31px;
   line-height: 1.25;
-  color: #dde8cf;
+  color: #1c1a17;
   margin-top: 16px;
 }
 .master-session-body > .master-practice-note {
@@ -1119,7 +1119,7 @@
   display: block;
   height: 100%;
   width: 100%;
-  background: #c3dba5;
+  background: #eae6dd;
   transform-origin: left;
 }
 .master-session-navigation {
@@ -1143,7 +1143,7 @@
 .master-breath-ring {
   position: absolute;
   inset: 25px;
-  border: 1px solid #b9d19a;
+  border: 1px solid #d8d3c9;
   border-radius: 50%;
   background: #bad79c0b;
   box-shadow:
@@ -1163,11 +1163,11 @@
 }
 .master-breath-guide span {
   font-size: 13px;
-  color: #bfd5a7;
+  color: #4f554f;
 }
 .master-complete-mark {
   padding: 55px;
-  color: #c6dbaa;
+  color: #1c1a17;
 }
 .master-transition {
   padding: 35px 0;
@@ -1175,11 +1175,11 @@
 .transition-count {
   font-family: var(--display);
   font-size: 85px;
-  color: #c3d8a6;
+  color: #4f554f;
 }
 .master-transition p {
   font-size: 12px;
-  color: #b7cba2;
+  color: #4f554f;
   margin: 10px 0 30px;
 }
 .master-transition > div {
@@ -1199,12 +1199,12 @@
   align-items: center;
   gap: 9px;
   font-size: 11px;
-  color: #bbd1a5;
+  color: #4f554f;
 }
 .master-eye-settings select {
   font-size: 11px;
-  background: #1e2a1d;
-  border-color: #526b3d;
+  background: #f6f4ef;
+  border-color: #cfd3cc;
 }
 .master-tracking .master-session-body {
   position: absolute;
@@ -1291,8 +1291,8 @@
   pointer-events: auto;
 }
 .routine-soundtrack {
-  background: #1c261c;
-  border: 1px solid #526344;
+  background: #f6f4ef;
+  border: 1px solid #e2ded5;
   border-radius: 7px;
   padding: 14px;
   width: 302px;
@@ -1318,7 +1318,7 @@
 }
 .routine-soundtrack p {
   font-size: 10px;
-  color: #b9cda5;
+  color: #4f554f;
   line-height: 1.7;
   margin-top: 10px;
 }
@@ -2191,7 +2191,7 @@
   gap: 8px;
   margin-top: 7px;
   min-height: 28px;
-  color: #c0d0ac;
+  color: #4f554f;
 }
 .sketch-sequence-caption > span {
   font-size: 10px;
@@ -2210,20 +2210,20 @@
   height: 27px;
   display: grid;
   place-items: center;
-  border: 1px solid #82956855;
+  border: 1px solid #cfd3cc;
   border-radius: 4px;
-  color: #c5d6b0;
+  color: #4f554f;
   font-size: 8px;
   letter-spacing: 0.3px;
 }
 .sketch-pose-button[aria-pressed="true"] {
-  background: #bdcf9d;
-  color: #24311d;
-  border-color: #bdcf9d;
+  background: #2c5b43;
+  color: #ffffff;
+  border-color: #2c5b43;
 }
 .sketch-pose-button:hover,
 .sketch-play-button:hover {
-  border-color: #c1d5a4;
+  border-color: #d8d3c9;
 }
 .sketch-play-button {
   margin-left: 4px;
@@ -2235,7 +2235,7 @@
   place-items: center;
   font-size: 11px;
   line-height: 1.8;
-  color: #c4d5b0;
+  color: #4f554f;
   text-align: center;
   padding: 20px;
 }
@@ -2243,7 +2243,7 @@
   height: 260px;
   max-width: 350px;
   margin: 0 auto 24px;
-  background: #2b3525;
+  background: #f1eee8;
   border-radius: 6px;
 }
 .practice-preview .practice-instructions-sketch {

@@ -703,6 +703,17 @@ export default function HabitsPage({
                     </div>
                   </details>
                 </div>
+                <HabitHeatmap
+                  habits={[habit]}
+                  label={habit.name}
+                  combined={false}
+                  index={index}
+                  year={year}
+                  today={today}
+                  selected={date}
+                  onSelect={selectDate}
+                  compact
+                />
                 {deletingId === habit.id && (
                   <div
                     className="habit-delete-confirm"
@@ -786,7 +797,7 @@ export default function HabitsPage({
             </h2>
             <p>
               {selectedHabit
-                ? "Only this habit’s check-ins are shown. Each square is one day."
+                ? "Yearly breakdown and weekday trends. Each habit’s calendar sits on its card above."
                 : scope === "all"
                   ? "A combined view of check-ins across your habits."
                   : "Create a habit to start building your calendar."}
@@ -846,6 +857,7 @@ export default function HabitsPage({
               today={today}
               selected={date}
               onSelect={selectDate}
+              hideGrid={scope !== "all"}
             />
             <div className="habit-selected-day">
               <div>

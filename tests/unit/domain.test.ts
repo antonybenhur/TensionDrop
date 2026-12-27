@@ -1,7 +1,14 @@
 import { describe,it,expect } from "vitest";
 import { fastingTiming,fastingPhaseAt } from "../../src/lib/fasting";
 import { habitStats,habitLogIndex,setHabitLog,habitDue,archiveHabit,type Habit } from "../../src/lib/habits";
-import { nextRoutineTime,type RoutineReminder } from "../../src/lib/planning";
+import {
+  dailyFrequencyCount,
+  genericRepeatLabel,
+  nextGenericTime,
+  nextRoutineTime,
+  type GenericReminder,
+  type RoutineReminder,
+} from "../../src/lib/planning";
 import { schedulerDecision,reconcileRoutine,snoozedUntil } from "../../src/services/scheduler";
 import { validateStored } from "../../src/services/schema";
 
@@ -29,6 +36,42 @@ describe("habit history",()=>{
   it("keeps skips neutral and today pending",()=>{const logs=habitLogIndex([{habitId:"h",date:"2026-11-09",status:"done",note:""},{habitId:"h",date:"2026-11-10",status:"skipped",note:""}]);expect(habitStats(habit,logs,"2026-11-11")).toMatchObject({current:1,completed:1,due30:1});});
   it("historical undo preserves notes and prevents duplicate records",()=>{const logs=setHabitLog([],"h","2026-11-09","done","note");expect(setHabitLog(logs,"h","2026-11-09","pending")).toEqual([{habitId:"h",date:"2026-11-09",status:"pending",note:"note"}]);});
   it("archive preserves history",()=>expect(habitDue(archiveHabit(habit,"2026-11-11"),"2026-11-10")).toBe(true));
+});
+describe("personal reminder frequency",()=>{
+  const base=(patch:Partial<GenericReminder>={}):GenericReminder=>({id:"g1",title:"Drink water",note:"",when:now,repeat:"interval",intervalMinutes:60,windowStart:"09:00",windowEnd:"21:00",enabled:true,done:false,...patch});
+  it("advances by interval minutes inside active window",()=>{
+    const next=new Date(nextGenericTime(base(),now));
+    expect([next.getHours(),next.getMinutes()]).toEqual([11,0]);
+  });
+  it("rolls past the end of the active window to next morning",()=>{
+    const late=new Date(2026,10,11,20,45).getTime();
+    const next=new Date(nextGenericTime(base({when:late}),late));
+    expect([next.getDate(),next.getHours(),next.getMinutes()]).toEqual([12,9,0]);
+  });
+  it("clamps early timestamps to window start on the same day",()=>{
+    const early=new Date(2026,10,11,6,0).getTime();
+    const next=new Date(nextGenericTime(base({when:early}),early));
+    expect([next.getDate(),next.getHours(),next.getMinutes()]).toEqual([11,9,0]);
+  });
+  it("handles overnight windows and all-day intervals",()=>{
+    const morning=new Date(2026,10,11,5,30).getTime();
+    const wrapped=new Date(nextGenericTime(base({when:morning,windowStart:"22:00",windowEnd:"06:00"}),morning));
+    expect([wrapped.getDate(),wrapped.getHours(),wrapped.getMinutes()]).toEqual([11,22,0]);
+    const allDay=nextGenericTime(base({when:morning,windowStart:undefined,windowEnd:undefined}),morning);
+    expect(allDay).toBe(morning+3600000);
+  });
+  it("counts reminders per day and formats labels",()=>{
+    expect(dailyFrequencyCount(60,"09:00","21:00")).toBe(13);
+    expect(dailyFrequencyCount(120)).toBe(12);
+    expect(genericRepeatLabel(base())).toMatch(/^every 1 hr · /);
+    expect(genericRepeatLabel(base({windowStart:undefined,windowEnd:undefined}))).toBe("every 1 hr · all day");
+    expect(genericRepeatLabel(base({repeat:"daily"}))).toBe("daily");
+  });
+  it("validates both legacy and interval genericReminders",()=>{
+    expect(()=>validateStored("genericReminders",[{id:"a",title:"Hi",note:"",when:now,repeat:"daily",enabled:true,done:false}])).not.toThrow();
+    expect(()=>validateStored("genericReminders",[base()])).not.toThrow();
+    expect(()=>validateStored("genericReminders",[base({intervalMinutes:0})])).toThrow();
+  });
 });
 describe("storage schemas",()=>{
   it("rejects malformed fasting without coercing it",()=>expect(()=>validateStored("fast",{started:"yesterday",target:16})).toThrow());

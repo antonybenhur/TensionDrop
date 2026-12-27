@@ -225,12 +225,14 @@ export const wellnessPractices: Practice[] = [
     note: "This note saves to today's daily notes on this device. Use the separate vent pad for text you do not want saved.",
   },
 ];
+export type ThemePreference = "light" | "dark" | "system";
 export type AccessibilityPreferences = {
   reducedMotion: boolean;
   highContrast: boolean;
   audioCues: boolean;
   textScale: number;
   seatedOnly: boolean;
+  theme?: ThemePreference;
 };
 export const defaultAccessibility: AccessibilityPreferences = {
   reducedMotion: false,
@@ -238,6 +240,7 @@ export const defaultAccessibility: AccessibilityPreferences = {
   audioCues: false,
   textScale: 1,
   seatedOnly: false,
+  theme: "light",
 };
 export const quickCategories = [
   {

@@ -15,10 +15,77 @@ export type GenericReminder = {
   title: string;
   note: string;
   when: number;
-  repeat: "none" | "daily" | "weekly";
+  repeat: "none" | "interval" | "daily" | "weekly";
+  intervalMinutes?: number;
+  windowStart?: string;
+  windowEnd?: string;
   enabled: boolean;
   done: boolean;
 };
+
+export const genericIntervalOptions = [
+  { value: 15, label: "Every 15 min" },
+  { value: 30, label: "Every 30 min" },
+  { value: 45, label: "Every 45 min" },
+  { value: 60, label: "Every 1 hour" },
+  { value: 90, label: "Every 1.5 hours" },
+  { value: 120, label: "Every 2 hours" },
+  { value: 180, label: "Every 3 hours" },
+  { value: 240, label: "Every 4 hours" },
+  { value: 360, label: "Every 6 hours" },
+  { value: 480, label: "Every 8 hours" },
+  { value: 720, label: "Every 12 hours" },
+] as const;
+
+export function formatIntervalMinutes(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  if (minutes % 60 === 0) {
+    const h = minutes / 60;
+    return `${h} ${h === 1 ? "hr" : "hrs"}`;
+  }
+  return `${Number((minutes / 60).toFixed(1))} hrs`;
+}
+
+function parseClockMinutes(value?: string): number | null {
+  if (!value) return null;
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value);
+  if (!match) return null;
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
+export function formatClockLabel(value: string): string {
+  const mins = parseClockMinutes(value);
+  if (mins === null) return value;
+  const d = new Date();
+  d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+  return timeOfDay(d.getTime());
+}
+
+export function dailyFrequencyCount(
+  intervalMinutes: number,
+  windowStart?: string,
+  windowEnd?: string,
+): number {
+  const step = Math.max(1, Math.round(intervalMinutes));
+  const start = parseClockMinutes(windowStart);
+  const end = parseClockMinutes(windowEnd);
+  if (start === null || end === null || start === end) {
+    return Math.max(1, Math.floor(1440 / step));
+  }
+  const span = end > start ? end - start : 1440 - start + end;
+  return Math.max(1, Math.floor(span / step) + 1);
+}
+
+export function genericRepeatLabel(r: GenericReminder): string {
+  if (r.repeat === "none") return "";
+  if (r.repeat === "daily") return "daily";
+  if (r.repeat === "weekly") return "weekly";
+  const every = `every ${formatIntervalMinutes(r.intervalMinutes ?? 60)}`;
+  if (r.windowStart && r.windowEnd && r.windowStart !== r.windowEnd) {
+    return `${every} · ${formatClockLabel(r.windowStart)}–${formatClockLabel(r.windowEnd)}`;
+  }
+  return `${every} · all day`;
+}
 export type FastState = { started: number | null; target: number | null };
 export type FastRecord = {
   id?: string;
@@ -105,6 +172,36 @@ export const dateTimeInput = (at: number) => {
   return `${localDate(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 export function nextGenericTime(r: GenericReminder, now = Date.now()) {
+  if (r.repeat === "interval") {
+    const stepMs = Math.max(1, Math.round(r.intervalMinutes ?? 60)) * 60000;
+    const startMin = parseClockMinutes(r.windowStart);
+    const endMin = parseClockMinutes(r.windowEnd);
+    const hasWindow =
+      startMin !== null && endMin !== null && startMin !== endMin;
+
+    const base = Math.max(r.when, now);
+    let candidate = new Date(base + stepMs);
+    candidate.setSeconds(0, 0);
+
+    if (!hasWindow) return candidate.getTime();
+
+    for (let i = 0; i < 4; i++) {
+      const mins = candidate.getHours() * 60 + candidate.getMinutes();
+      if (endMin > startMin) {
+        if (mins < startMin) {
+          candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
+        } else if (mins > endMin) {
+          candidate.setDate(candidate.getDate() + 1);
+          candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
+        }
+      } else if (mins > endMin && mins < startMin) {
+        candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
+      }
+      if (candidate.getTime() > now) return candidate.getTime();
+      candidate = new Date(candidate.getTime() + stepMs);
+    }
+    return candidate.getTime();
+  }
   const next = new Date(r.when);
   const days = r.repeat === "weekly" ? 7 : 1;
   while (next.getTime() <= now) next.setDate(next.getDate() + days);

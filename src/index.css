@@ -2,36 +2,61 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: var(--sans);
-  color: #eaece3;
-  background: #151a17;
-  font-synthesis: none;
+  color: var(--text);
+  background: var(--bg);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --bg: #151a17;
-  --sidebar: #111612;
-  --surface: #1d251f;
-  --surface-high: #263026;
-  --line: #2c352d;
-  --text: #eaece3;
-  --muted: #a0aaa0;
-  --subtle: #758273;
-  --accent: #c0d6a2;
-  --accent-dark: #273521;
-  --sans: "DM Sans Variable", sans-serif;
+
+  /* Sunlit Paper & Ink — Warm, airy light palette (Things 3 / Apple Journal) */
+  --bg: #f6f4ef;
+  --sidebar: #eeebe4;
+  --surface: #ffffff;
+  --surface-subtle: #f1eee8;
+  --surface-high: #e8e4dc;
+  --line: rgba(27, 25, 23, 0.08);
+  --line-strong: rgba(27, 25, 23, 0.14);
+
+  --text: #1c1a17;
+  --text-secondary: #5c564d;
+  --muted: #6f695f;
+  --subtle: #8c8579;
+
+  --accent: #2c5b43;
+  --accent-hover: #234935;
+  --accent-soft: rgba(44, 91, 67, 0.085);
+  --accent-ring: rgba(44, 91, 67, 0.22);
+  --accent-dark: #1d3c2c;
+
+  --warm: #a85634;
+  --warm-soft: rgba(168, 86, 52, 0.09);
+
+  --sans: "DM Sans Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --display: var(--sans);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --scrollbar-track: var(--bg);
-  --scrollbar-thumb: #65795a;
-  --scrollbar-thumb-hover: #91aa76;
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --shadow-sm: 0 1px 2px rgba(28, 26, 23, 0.04);
+  --shadow-card: 0 1px 3px rgba(28, 26, 23, 0.04), 0 8px 24px -14px rgba(28, 26, 23, 0.08);
+  --shadow-float: 0 2px 6px rgba(28, 26, 23, 0.06), 0 18px 40px -16px rgba(28, 26, 23, 0.18);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(28, 26, 23, 0.16);
+  --scrollbar-thumb-hover: rgba(28, 26, 23, 0.3);
 }
+
 * {
   box-sizing: border-box;
 }
-/* One scrollbar treatment for pages, navigation, dialogs and text areas.
-   Chromium/WebView2 uses the rounded skin; Firefox uses native thin controls. */
+
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
@@ -39,8 +64,8 @@
   }
 }
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
@@ -49,7 +74,7 @@
 ::-webkit-scrollbar-thumb {
   min-height: 36px;
   min-width: 36px;
-  border: 2px solid var(--scrollbar-track);
+  border: 2px solid transparent;
   border-radius: 999px;
   background: var(--scrollbar-thumb);
   background-clip: padding-box;
@@ -57,41 +82,21 @@
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--scrollbar-thumb-hover);
 }
-::-webkit-scrollbar-thumb:active {
-  background-color: var(--accent);
-}
 ::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-:root[data-high-contrast="true"] {
-  --scrollbar-thumb: var(--accent);
-  --scrollbar-thumb-hover: var(--text);
-}
-@media (prefers-contrast: more) {
-  :root {
-    --scrollbar-thumb: var(--accent);
-  }
-}
-@media (forced-colors: active) {
-  * {
-    scrollbar-color: auto !important;
-    scrollbar-width: auto !important;
-  }
-  ::-webkit-scrollbar-track,
-  ::-webkit-scrollbar-corner {
-    background: Canvas;
-  }
-  ::-webkit-scrollbar-thumb {
-    border-color: Canvas;
-    background: CanvasText;
-  }
-}
+
 body {
   margin: 0;
   min-width: 360px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
 }
+
 button,
 input,
 select,
@@ -107,11 +112,19 @@ select {
 }
 button {
   cursor: pointer;
-}
-button {
   color: inherit;
   border: 0;
   background: none;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    opacity 160ms var(--ease-out),
+    transform 120ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+button:active:not(:disabled) {
+  transform: scale(0.975);
 }
 button:disabled {
   cursor: not-allowed;
@@ -121,12 +134,13 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
 button,
 input,
 select,
 textarea,
 a {
-  outline-offset: 5px;
+  outline-offset: 3px;
 }
 button:focus-visible,
 a:focus-visible {
@@ -135,47 +149,50 @@ a:focus-visible {
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
-button {
-  transition:
-    background 0.18s var(--ease),
-    color 0.18s var(--ease),
-    border-color 0.18s var(--ease),
-    opacity 0.18s var(--ease);
+button:focus:not(:focus-visible) {
+  outline: none;
 }
-button:active:not(:disabled) {
-  transform: translateY(1px);
-}
+
 h1,
 h2,
 h3,
 p {
   margin: 0;
 }
+
 ::selection {
-  background: #c0d6a23d;
-  color: #edf4e4;
+  background: rgba(44, 91, 67, 0.16);
+  color: #163022;
 }
+
 svg {
   flex-shrink: 0;
 }
+
 input,
 select,
 textarea {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #151c17;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   color: var(--text);
+  caret-color: var(--accent);
+  transition:
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
 }
 input {
   min-width: 0;
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 input::placeholder,
 textarea::placeholder {
-  color: #829080;
+  color: var(--subtle);
 }
 select {
   padding: 8px 12px;
@@ -183,6 +200,7 @@ select {
 input[type="checkbox"] {
   accent-color: var(--accent);
 }
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -197,9 +215,7 @@ input[type="checkbox"] {
 button .push-right {
   margin-left: auto;
 }
-button:focus:not(:focus-visible) {
-  outline: none;
-}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

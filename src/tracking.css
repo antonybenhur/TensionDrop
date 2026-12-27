@@ -12,7 +12,7 @@
 .page-load-error p {
   font-size: 14px;
   line-height: 1.9;
-  color: #bdcdae;
+  color: #4f554f;
 }
 .page-load-error > div {
   display: flex;
@@ -41,7 +41,7 @@
 .tracker-heading > div > p {
   font-size: 13px;
   line-height: 1.85;
-  color: #b5c4aa;
+  color: #4f554f;
   max-width: 570px;
 }
 .tracker-heading > .button {
@@ -50,7 +50,7 @@
 }
 .tracker-heading-note,
 .overview-today-date {
-  color: #b6c8a5;
+  color: #4f554f;
   font-size: 11px;
   line-height: 1.8;
   text-align: right;
@@ -82,7 +82,7 @@
 }
 .planner-section-heading > span {
   font-size: 11px;
-  color: #b4c6a0;
+  color: #4f554f;
 }
 .planner-section-heading > .text-button {
   font-size: 11px;
@@ -93,28 +93,28 @@
   padding: 17px 20px;
   font-size: 12px;
   line-height: 1.8;
-  color: #d0dfbc;
-  background: #2a3524;
-  border: 1px solid #536342;
+  color: #1c1a17;
+  background: #f1eee8;
+  border: 1px solid #e2ded5;
   border-radius: 6px;
 }
 .section-description {
   font-size: 12px;
   line-height: 1.9;
-  color: #b0c2a1;
+  color: #4f554f;
   max-width: 750px;
   margin: -5px 0 24px;
 }
 .tracker-footnote {
   display: block;
-  color: #b1c29e;
+  color: #4f554f;
   font-size: 10px;
   line-height: 1.8;
   margin-top: 18px;
 }
 .form-error {
   font-size: 12px;
-  color: #edcaac;
+  color: #9e4f2f;
   line-height: 1.8;
   margin-top: 12px;
   min-height: 0;
@@ -124,19 +124,19 @@
   display: block;
   font-size: 11px;
   line-height: 1.8;
-  color: #c6d6b4;
+  color: #4f554f;
 }
-.tracker-page label > input,
+.tracker-page label > input:not([type="checkbox"]):not([type="radio"]),
 .tracker-page label > textarea,
 .tracker-page label > select,
-.generic-reminder-form label > input,
+.generic-reminder-form label > input:not([type="checkbox"]):not([type="radio"]),
 .generic-reminder-form label > textarea,
 .generic-reminder-form label > select {
   display: block;
   width: 100%;
   margin-top: 8px;
-  border-color: #43543a;
-  background: #19221b;
+  border-color: #e2ded5;
+  background: #f6f4ef;
   font-size: 12px;
   padding: 11px 12px;
 }
@@ -152,8 +152,8 @@
 .tracker-empty {
   padding: 45px 25px;
   text-align: center;
-  border: 1px dashed #526645;
-  color: #c2d4a9;
+  border: 1px dashed #e2ded5;
+  color: #4f554f;
   border-radius: 6px;
 }
 .planner-empty h2,
@@ -161,13 +161,13 @@
   font-family: var(--display);
   font-weight: 450;
   font-size: 30px;
-  color: #e0e7d6;
+  color: #1c1a17;
   margin: 20px 0 13px;
 }
 .planner-empty p,
 .tracker-empty p {
   font-size: 12px;
-  color: #afc29d;
+  color: #4f554f;
   line-height: 1.9;
   max-width: 440px;
   margin: 0 auto 23px;
@@ -186,15 +186,15 @@
   gap: 22px;
 }
 .scheduled-routine {
-  background: #1e281e;
-  border: 1px solid #3c4c33;
+  background: #f6f4ef;
+  border: 1px solid #e2ded5;
   border-radius: 8px;
   padding: 25px;
   min-width: 0;
 }
 .scheduled-routine.enabled {
-  border-color: #748961;
-  background: #232e20;
+  border-color: #cfd3cc;
+  background: #f1eee8;
 }
 .scheduled-routine-heading {
   display: flex;
@@ -206,9 +206,9 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid #5d704a;
+  border: 1px solid #cfd3cc;
   border-radius: 50%;
-  color: #bdd1a2;
+  color: #4f554f;
   flex-shrink: 0;
 }
 .scheduled-routine-heading > div {
@@ -226,11 +226,11 @@
   font-size: 8px;
   letter-spacing: 1.2px;
   line-height: 1.6;
-  color: #b8cda3;
+  color: #4f554f;
   margin-bottom: 8px;
 }
 .scheduled-routine-heading p {
-  color: #afc59b;
+  color: #4f554f;
   font-size: 10px;
   margin-top: 8px;
 }
@@ -239,7 +239,7 @@
   flex-shrink: 0;
 }
 .scheduled-description {
-  color: #b4c5a6;
+  color: #4f554f;
   font-size: 12px;
   line-height: 1.8;
   margin-top: 20px;
@@ -253,7 +253,7 @@
 }
 .routine-schedule-form label {
   font-size: 10px;
-  color: #b9cda5;
+  color: #4f554f;
 }
 .routine-schedule-form select,
 .routine-schedule-form input {
@@ -261,7 +261,7 @@
   width: 100%;
   font-size: 12px;
   margin-top: 8px;
-  border-color: #4c603d;
+  border-color: #e2ded5;
   padding: 10px;
 }
 .schedule-days {
@@ -275,17 +275,17 @@
   min-width: 30px;
   min-height: 34px;
   font-size: 9px;
-  color: #afc19d;
-  border: 1px solid #45583a;
+  color: #4f554f;
+  border: 1px solid #e2ded5;
   border-radius: 4px;
 }
 .schedule-days button[aria-pressed="true"] {
-  background: #bdcf9f;
-  color: #23311b;
-  border-color: #bdcf9f;
+  background: #2c5b43;
+  color: #ffffff;
+  border-color: #2c5b43;
 }
 .scheduled-routine-footer {
-  border-top: 1px solid #50653d66;
+  border-top: 1px solid #e2ded5;
   margin-top: 23px;
   padding-top: 17px;
   display: flex;
@@ -299,7 +299,7 @@
   gap: 7px;
   font-size: 10px;
   line-height: 1.7;
-  color: #c2d3ad;
+  color: #4f554f;
 }
 .scheduled-routine-footer > .text-button {
   font-size: 11px;
@@ -307,7 +307,7 @@
 }
 .generic-reminders {
   margin-top: 42px;
-  border-top: 1px solid #37472e;
+  border-top: 1px solid #e2ded5;
   padding-top: 10px;
 }
 .generic-reminder-layout {
@@ -317,9 +317,9 @@
 }
 .generic-reminder-form {
   padding: 25px;
-  border: 1px solid #45583a;
+  border: 1px solid #e2ded5;
   border-radius: 7px;
-  background: #202a1e;
+  background: #f6f4ef;
 }
 .generic-reminder-form > label + label {
   margin-top: 17px;
@@ -340,14 +340,14 @@
   gap: 15px;
 }
 .generic-reminder-list > article {
-  border-bottom: 1px solid #3d5032;
+  border-bottom: 1px solid #e2ded5;
   padding: 18px 5px 23px;
 }
 .generic-reminder-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #bfd1a9;
+  color: #4f554f;
 }
 .generic-reminder-title h3 {
   font-size: 14px;
@@ -359,7 +359,7 @@
   margin-left: auto;
 }
 .generic-reminder-list article > p {
-  color: #b6c8a6;
+  color: #4f554f;
   font-size: 12px;
   line-height: 1.8;
   white-space: pre-wrap;
@@ -372,7 +372,7 @@
   align-items: center;
   gap: 14px;
   margin: 14px 0 0 25px;
-  color: #afc39b;
+  color: #4f554f;
   font-size: 10px;
 }
 .generic-reminder-details > span {
@@ -383,7 +383,7 @@
 }
 .generic-reminder-list .is-done h3 {
   text-decoration: line-through;
-  color: #a8b69c;
+  color: #4f554f;
 }
 .generic-empty {
   height: 100%;
@@ -392,8 +392,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: #bbcea5;
-  border: 1px dashed #465b37;
+  color: #4f554f;
+  border: 1px dashed #e2ded5;
   border-radius: 6px;
   padding: 25px;
   text-align: center;
@@ -405,7 +405,7 @@
 }
 .generic-empty span {
   font-size: 11px;
-  color: #b0c29f;
+  color: #4f554f;
 }
 .generic-alert-actions {
   display: flex;
@@ -424,7 +424,7 @@
 .preference-reminder-link p {
   font-size: 12px;
   line-height: 1.8;
-  color: #b4c4a8;
+  color: #4f554f;
   margin: 15px 0 22px;
 }
 .fasting-main-grid {
@@ -436,12 +436,12 @@
 .fasting-timer-panel {
   min-width: 0;
   padding: 28px 32px;
-  border: 1px solid #536143;
-  background: #222d20;
+  border: 1px solid #e2ded5;
+  background: #f1eee8;
   border-radius: 9px;
 }
 .fasting-timer-panel > .section-heading {
-  color: #c0d3a8;
+  color: #4f554f;
 }
 .fasting-timer-panel .eyebrow {
   font-size: 9px;
@@ -451,9 +451,9 @@
   padding: 4px;
   gap: 5px;
   margin-top: 24px;
-  border: 1px solid #50633e;
+  border: 1px solid #e2ded5;
   border-radius: 7px;
-  background: #19231b;
+  background: #f6f4ef;
 }
 .fasting-mode-switch button {
   flex: 1;
@@ -464,14 +464,14 @@
   min-height: 40px;
   font-size: 12px;
   border-radius: 4px;
-  color: #b8cda3;
+  color: #4f554f;
 }
 .fasting-mode-switch button[aria-pressed="true"] {
-  color: #e2ecd6;
-  background: #394a2c;
+  color: #1c1a17;
+  background: #e9e5dc;
 }
 .fasting-mode-description {
-  color: #bdceac;
+  color: #4f554f;
   font-size: 11px;
   line-height: 1.8;
   margin: 12px 0 0;
@@ -496,11 +496,11 @@
   stroke: #5e71474d;
 }
 .fasting-dial .fasting-stopwatch-marker {
-  fill: #c5d9a7;
+  fill: #2c5b43;
   stroke: none;
 }
 .fasting-dial-fill {
-  stroke: #c5d9a7;
+  stroke: #2c5b43;
   stroke-linecap: round;
 }
 .fasting-dial > div {
@@ -515,7 +515,7 @@
 .fasting-dial > div > span {
   font-size: 8px;
   letter-spacing: 1.8px;
-  color: #bdcfa8;
+  color: #4f554f;
 }
 .fasting-dial strong {
   font-family: var(--display);
@@ -523,35 +523,35 @@
   line-height: 1;
   letter-spacing: -1px;
   font-weight: 450;
-  color: #e0ead2;
+  color: #1c1a17;
   margin: 17px 0;
   font-variant-numeric: tabular-nums;
 }
 .fasting-dial small {
   font-size: 11px;
-  color: #afc798;
+  color: #4f554f;
 }
 .fasting-time-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-block: 1px solid #4d603a;
+  border-block: 1px solid #e2ded5;
   padding: 19px 0;
   text-align: center;
   gap: 15px;
 }
 .fasting-time-pair > div + div {
-  border-left: 1px solid #4d603a;
+  border-left: 1px solid #e2ded5;
 }
 .fasting-time-pair span {
   display: block;
-  color: #b9cfa1;
+  color: #4f554f;
   font-size: 10px;
   margin-bottom: 9px;
 }
 .fasting-time-pair strong {
   font-size: 22px;
   font-weight: 400;
-  color: #d9e6c6;
+  color: #1c1a17;
   font-variant-numeric: tabular-nums;
 }
 .fasting-start-end {
@@ -559,7 +559,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 15px;
   margin-top: 20px;
-  color: #b9cba5;
+  color: #4f554f;
   font-size: 9px;
   line-height: 1.7;
 }
@@ -572,7 +572,7 @@
 .fasting-target-message {
   font-size: 11px;
   line-height: 1.8;
-  color: #d3e6ba;
+  color: #1c1a17;
   margin-top: 20px;
   display: flex;
   gap: 8px;
@@ -592,11 +592,11 @@
 }
 .fasting-window-options button {
   flex: 1;
-  border: 1px solid #5a6b48;
+  border: 1px solid #cfd3cc;
   border-radius: 5px;
   padding: 10px 5px;
   font-size: 18px;
-  color: #bdd0a4;
+  color: #4f554f;
 }
 .fasting-window-options button small {
   display: block;
@@ -604,19 +604,19 @@
   margin-top: 4px;
 }
 .fasting-window-options button[aria-pressed="true"] {
-  background: #c0d6a2;
-  color: #26341e;
-  border-color: #c0d6a2;
+  background: #2c5b43;
+  color: #ffffff;
+  border-color: #2c5b43;
 }
 .fasting-adjust {
   margin-top: 22px;
-  border-top: 1px solid #4a5e3a;
+  border-top: 1px solid #e2ded5;
   padding-top: 18px;
 }
 .fasting-adjust summary,
 .weight-goal-editor summary {
   font-size: 11px;
-  color: #c0d3aa;
+  color: #4f554f;
   cursor: pointer;
   line-height: 1.8;
 }
@@ -629,7 +629,7 @@
 }
 .fasting-safety {
   font-size: 12px;
-  color: #efd4ad;
+  color: #9e4f2f;
   line-height: 1.9;
   margin-top: 20px;
 }
@@ -639,8 +639,8 @@
 }
 .tracking-summary {
   padding: 29px;
-  background: #1c2821;
-  border: 1px solid #3c5240;
+  background: #f6f4ef;
+  border: 1px solid #e2ded5;
   border-radius: 8px;
 }
 .tracking-summary > .eyebrow {
@@ -661,7 +661,7 @@
   font-size: 43px;
   font-weight: 450;
   line-height: 1;
-  color: #d0e0bd;
+  color: #1c1a17;
 }
 .tracking-stat-grid strong small {
   font-family: inherit;
@@ -670,16 +670,16 @@
 }
 .tracking-stat-grid span {
   display: block;
-  color: #b7cba5;
+  color: #4f554f;
   font-size: 10px;
   line-height: 1.8;
   margin-top: 12px;
 }
 .fasting-week {
-  border: 1px solid #46543a;
+  border: 1px solid #e2ded5;
   border-radius: 8px;
   padding: 25px;
-  background: #232b20;
+  background: #f6f4ef;
 }
 .fasting-week h2 {
   font-size: 27px;
@@ -692,7 +692,7 @@
 }
 .fasting-week-bars > div {
   text-align: center;
-  color: #bacda5;
+  color: #4f554f;
   min-width: 0;
 }
 .fasting-week-bars span {
@@ -711,7 +711,7 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background: #a5be85;
+  background: #eae6dd;
   border-radius: 3px;
 }
 .fasting-week-bars small {
@@ -721,7 +721,7 @@
 .fasting-history {
   margin-top: 42px;
   padding-top: 5px;
-  border-top: 1px solid #36472f;
+  border-top: 1px solid #e2ded5;
 }
 .fasting-dial.has-phase strong {
   margin: 12px 0 9px;
@@ -734,7 +734,7 @@
   content: "";
   display: block;
   width: 30px;
-  border-top: 1px solid #61754b;
+  border-top: 1px solid #cfd3cc;
   margin: 0 auto 11px;
 }
 .fasting-dial-phase-range {
@@ -742,40 +742,40 @@
   font-size: 9px;
   line-height: 1.5;
   letter-spacing: 0.4px;
-  color: #bdcfa8;
+  color: #4f554f;
 }
 .fasting-dial-phase h3 {
   font-family: var(--display);
   font-size: 17px;
   font-weight: 500;
   line-height: 1.3;
-  color: #e0ead2;
+  color: #1c1a17;
   margin-top: 6px;
 }
 .fasting-dial-phase-subtitle {
   display: block;
   font-size: 10px;
   line-height: 1.5;
-  color: #c0d1ae;
+  color: #4f554f;
   margin-top: 5px;
 }
 .fasting-dial-phase-note {
   font-size: 11px;
   text-align: center;
   line-height: 1.8;
-  color: #c0d1ae;
+  color: #4f554f;
   max-width: 320px;
   margin: -2px auto 24px;
 }
 .fasting-dial-phase.extended h3 {
-  color: #e9cda5;
+  color: #9e4f2f;
 }
 .fasting-phase-intro {
   max-width: 760px;
   margin: 0 0 30px;
   font-size: 12px;
   line-height: 1.9;
-  color: #bac9ad;
+  color: #4f554f;
 }
 .fasting-phase-timeline {
   display: grid;
@@ -788,12 +788,12 @@
 .fasting-phase-timeline li {
   min-width: 0;
   padding: 0 20px 22px;
-  border-bottom: 1px solid #3d5034;
+  border-bottom: 1px solid #e2ded5;
 }
 .fasting-phase-timeline li.is-current {
-  background: #283622;
+  background: #f1eee8;
   border-radius: 6px;
-  border-bottom-color: #bdd29e;
+  border-bottom-color: #d8d3c9;
 }
 .fasting-phase-marker {
   height: 55px;
@@ -808,7 +808,7 @@
   right: -20px;
   top: 27px;
   height: 1px;
-  background: #506040;
+  background: #eef2ee;
 }
 .fasting-phase-timeline li:last-child .fasting-phase-marker::after {
   right: 0;
@@ -819,14 +819,14 @@
   height: 28px;
   display: grid;
   place-items: center;
-  border: 1px solid #5b7048;
+  border: 1px solid #cfd3cc;
   border-radius: 50%;
-  color: #bdcfa8;
+  color: #4f554f;
   font-variant-numeric: tabular-nums;
 }
 .is-current .fasting-phase-marker > span {
-  background: #c0d6a2;
-  border-color: #c0d6a2;
+  background: #eae6dd;
+  border-color: #d8d3c9;
   color: #23311d;
 }
 .fasting-phase-range {
@@ -839,13 +839,13 @@
 }
 .fasting-phase-range > span {
   font-family: var(--display);
-  color: #d7e3c9;
+  color: #1c1a17;
   font-size: 28px;
   line-height: 1.2;
 }
 .fasting-phase-range small {
-  color: #d6e6bd;
-  border: 1px solid #63774d;
+  color: #1c1a17;
+  border: 1px solid #cfd3cc;
   padding: 3px 7px;
   border-radius: 3px;
   font-size: 8px;
@@ -853,13 +853,13 @@
 .fasting-phase-timeline h3 {
   font-size: 13px;
   font-weight: 500;
-  color: #e0e8d4;
+  color: #1c1a17;
   line-height: 1.5;
   margin-top: 17px;
 }
 .fasting-phase-subtitle {
   display: block;
-  color: #bacfa3;
+  color: #4f554f;
   font-size: 10px;
   line-height: 1.7;
   margin-top: 5px;
@@ -867,7 +867,7 @@
 .fasting-phase-timeline li > p {
   font-size: 11px;
   line-height: 1.9;
-  color: #bdccae;
+  color: #4f554f;
   margin-top: 14px;
 }
 .fasting-phase-sources {
@@ -875,7 +875,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px 20px;
-  color: #a9bd98;
+  color: #4f554f;
   font-size: 10px;
   line-height: 1.8;
   margin-top: 18px;
@@ -885,13 +885,13 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #d0dfbc;
+  color: #1c1a17;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .fasting-phase-sources a:hover,
 .fasting-process-notes a:hover {
-  color: #eaf0e0;
+  color: #1c1a17;
 }
 .fasting-phase-sources a:focus-visible,
 .fasting-process-notes a:focus-visible {
@@ -905,13 +905,13 @@
   margin-top: 32px;
   padding: 25px;
   gap: 28px;
-  border: 1px solid #455a39;
+  border: 1px solid #e2ded5;
   border-radius: 7px;
-  background: #1e291e;
+  background: #f6f4ef;
 }
 .fasting-process-notes > article + article {
   padding-left: 28px;
-  border-left: 1px solid #455a39;
+  border-left: 1px solid #e2ded5;
 }
 .fasting-process-heading {
   display: flex;
@@ -927,11 +927,11 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #c6d6b4;
+  color: #4f554f;
   font-size: 9px;
 }
 .fasting-process-notes h3 {
-  color: #e3e9d9;
+  color: #1c1a17;
   font-family: var(--display);
   font-size: 29px;
   font-weight: 450;
@@ -939,7 +939,7 @@
   margin-top: 15px;
 }
 .fasting-process-notes p {
-  color: #becdb0;
+  color: #4f554f;
   font-size: 11px;
   line-height: 1.9;
   margin-top: 13px;
@@ -982,15 +982,15 @@
     padding-left: 0;
     padding-top: 24px;
     border-left: 0;
-    border-top: 1px solid #455a39;
+    border-top: 1px solid #e2ded5;
   }
 }
 .fasting-evidence {
-  border: 1px solid #465b37;
+  border: 1px solid #e2ded5;
   padding: 22px 25px;
   border-radius: 7px;
   margin-top: 30px;
-  background: #202a1e;
+  background: #f6f4ef;
 }
 .fasting-evidence summary {
   font-family: var(--display);
@@ -1000,13 +1000,13 @@
 }
 .fasting-evidence p {
   font-size: 11px;
-  color: #bdccae;
+  color: #4f554f;
   line-height: 1.9;
   margin-top: 18px;
   max-width: 950px;
 }
 .fasting-evidence a {
-  color: #d4e4bd;
+  color: #1c1a17;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1014,7 +1014,7 @@
   position: relative;
   max-width: 100%;
   overflow: auto;
-  border-block: 1px solid #455638;
+  border-block: 1px solid #e2ded5;
 }
 .tracking-table {
   border-collapse: collapse;
@@ -1025,16 +1025,16 @@
 .tracking-table th {
   position: relative;
   font-weight: 450;
-  color: #bdd1a6;
+  color: #4f554f;
   font-size: 10px;
-  background: #202b1d;
+  background: #f6f4ef;
   padding: 16px 15px;
   white-space: nowrap;
 }
 .tracking-table td {
   padding: 17px 15px;
-  border-top: 1px solid #34462c;
-  color: #c8d5bc;
+  border-top: 1px solid #e2ded5;
+  color: #4f554f;
   line-height: 1.8;
   max-width: 260px;
   overflow-wrap: anywhere;
@@ -1042,7 +1042,7 @@
 }
 .tracking-table td small {
   display: block;
-  color: #aebf9c;
+  color: #4f554f;
   font-size: 9px;
   margin-top: 5px;
 }
@@ -1077,18 +1077,18 @@
 .weight-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block: 1px solid #45563a;
+  border-block: 1px solid #e2ded5;
   margin-bottom: 32px;
 }
 .weight-stats > div {
   padding: 26px 25px;
 }
 .weight-stats > div + div {
-  border-left: 1px solid #45563a;
+  border-left: 1px solid #e2ded5;
 }
 .weight-stats span {
   font-size: 10px;
-  color: #b8caa6;
+  color: #4f554f;
 }
 .weight-stats strong {
   display: block;
@@ -1097,7 +1097,7 @@
   line-height: 1.2;
   font-weight: 450;
   margin-top: 14px;
-  color: #d7e5c7;
+  color: #1c1a17;
 }
 .weight-stats small {
   font-family: var(--sans);
@@ -1107,7 +1107,7 @@
 .weight-stats p {
   font-size: 10px;
   line-height: 1.8;
-  color: #b1c39f;
+  color: #4f554f;
   margin-top: 10px;
 }
 .weight-content-grid {
@@ -1118,8 +1118,8 @@
 }
 .weight-chart-panel {
   min-width: 0;
-  background: #1c271e;
-  border: 1px solid #455a39;
+  background: #f6f4ef;
+  border: 1px solid #e2ded5;
   border-radius: 8px;
   padding: 28px;
 }
@@ -1151,11 +1151,11 @@
 .weight-chart text {
   font-family: inherit;
   font-size: 10px;
-  fill: #b5c9a0;
+  fill: #2c5b43;
 }
 .weight-entry-panel {
-  background: #252e20;
-  border: 1px solid #4b5d3b;
+  background: #f1eee8;
+  border: 1px solid #e2ded5;
   border-radius: 8px;
   padding: 26px;
   min-width: 0;
@@ -1175,7 +1175,7 @@
   margin-top: 20px;
 }
 .weight-goal-editor {
-  border-top: 1px solid #4b603a;
+  border-top: 1px solid #e2ded5;
   padding-top: 20px;
   margin-top: 24px;
 }
@@ -1244,7 +1244,7 @@
 }
 .today-next-content > .eyebrow {
   font-size: 9px;
-  color: #dfebcf;
+  color: #1c1a17;
 }
 .today-next-content h2 {
   font-family: var(--display);
@@ -1252,12 +1252,12 @@
   line-height: 1.2;
   letter-spacing: -0.025em;
   font-weight: 450;
-  color: #eef1e5;
+  color: #1c1a17;
   max-width: 520px;
 }
 .today-next-content p {
   font-size: 12px;
-  color: #d3dfc9;
+  color: #1c1a17;
   line-height: 1.8;
   max-width: 450px;
   margin-top: 15px;
@@ -1279,19 +1279,19 @@
   font-weight: 400;
   font-size: 27px;
   line-height: 1.3;
-  color: #e2ebd5;
+  color: #1c1a17;
   font-variant-numeric: tabular-nums;
 }
 .today-next-bottom span {
   display: block;
   font-size: 9px;
-  color: #c3d4b4;
+  color: #4f554f;
   margin-top: 6px;
   line-height: 1.8;
 }
 .today-fasting-summary {
-  border: 1px solid #4c5f3f;
-  background: #222d20;
+  border: 1px solid #e2ded5;
+  background: #f1eee8;
   border-radius: 9px;
   padding: 25px;
   display: flex;
@@ -1322,7 +1322,7 @@
   fill: none;
 }
 .mini-fast-dial circle + circle {
-  stroke: #c6daa9;
+  stroke: #2c5b43;
   stroke-linecap: round;
 }
 .mini-fast-dial > div {
@@ -1337,10 +1337,10 @@
   font-family: var(--display);
   font-size: 34px;
   font-weight: 450;
-  color: #dbe7cc;
+  color: #1c1a17;
 }
 .mini-fast-dial span {
-  color: #b5cba0;
+  color: #4f554f;
   font-size: 10px;
   margin-top: 8px;
 }
@@ -1352,11 +1352,11 @@
   margin: 6px 0 20px;
 }
 .today-fast-times > div + div {
-  border-left: 1px solid #526640;
+  border-left: 1px solid #e2ded5;
 }
 .today-fast-times span {
   font-size: 9px;
-  color: #acc298;
+  color: #4f554f;
   display: block;
 }
 .today-fast-times strong {
@@ -1369,7 +1369,7 @@
   font-size: 11px;
   justify-content: space-between;
   align-self: stretch;
-  border-top: 1px solid #4b6039;
+  border-top: 1px solid #e2ded5;
   padding-top: 17px;
   margin-top: auto;
 }
@@ -1378,10 +1378,10 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  border-block: 1px solid #37482f;
+  border-block: 1px solid #e2ded5;
   padding: 23px 0;
   margin: 25px 0 10px;
-  color: #bcd0a6;
+  color: #4f554f;
 }
 .today-stat-strip > div,
 .today-stat-strip > button {
@@ -1393,7 +1393,7 @@
 .today-stat-strip strong {
   font-size: 17px;
   font-weight: 450;
-  color: #dce7ce;
+  color: #1c1a17;
 }
 .today-stat-strip > button {
   font-size: 10px;
@@ -1408,7 +1408,7 @@
   align-items: center;
   gap: 15px;
   padding: 23px 0;
-  border-bottom: 1px solid #374c2e;
+  border-bottom: 1px solid #e2ded5;
 }
 .today-routine-row > div {
   min-width: 0;
@@ -1423,13 +1423,13 @@
 .today-routine-row span:not(.schedule-seal) {
   display: block;
   font-size: 10px;
-  color: #b0c29e;
+  color: #4f554f;
   line-height: 1.8;
   margin-top: 6px;
 }
 .today-routine-row small {
   font-size: 9px;
-  color: #b9cba8;
+  color: #4f554f;
   display: block;
   line-height: 1.8;
   margin-top: 4px;
@@ -1438,15 +1438,15 @@
   margin-left: auto;
   width: 34px;
   height: 34px;
-  border: 1px solid #4d633d;
+  border: 1px solid #e2ded5;
   border-radius: 50%;
 }
 .today-empty {
   padding: 30px 15px;
   text-align: center;
-  border: 1px dashed #4e643e;
+  border: 1px dashed #e2ded5;
   border-radius: 6px;
-  color: #baceab;
+  color: #4f554f;
 }
 .today-empty p {
   font-size: 12px;
@@ -1458,7 +1458,7 @@
 }
 .today-completed {
   margin-top: 22px;
-  color: #b9cca5;
+  color: #4f554f;
   font-size: 11px;
 }
 .today-completed summary {
@@ -1469,7 +1469,7 @@
   align-items: center;
   gap: 10px;
   padding: 15px 0;
-  border-bottom: 1px solid #3b4e31;
+  border-bottom: 1px solid #e2ded5;
 }
 .today-completed small {
   margin-left: auto;
@@ -1481,10 +1481,10 @@
   margin-top: 34px;
 }
 .today-next-reminder {
-  border: 1px solid #455a37;
+  border: 1px solid #e2ded5;
   border-radius: 7px;
   padding: 23px;
-  background: #232e20;
+  background: #f1eee8;
 }
 .today-next-reminder .eyebrow {
   font-size: 9px;
@@ -1499,7 +1499,7 @@
 }
 .today-next-reminder p {
   font-size: 11px;
-  color: #b2c69f;
+  color: #4f554f;
   line-height: 1.8;
   margin: 14px 0 19px;
 }
@@ -1507,7 +1507,7 @@
   font-size: 10px;
 }
 .today-notes {
-  border-block: 1px solid #3f5434;
+  border-block: 1px solid #e2ded5;
   padding: 23px 0;
 }
 .today-notes label {
@@ -1519,9 +1519,9 @@
   display: block;
   width: 100%;
   padding: 16px;
-  background: #1a251c;
-  border-color: #435a36;
-  color: #dbe6cd;
+  background: #f6f4ef;
+  border-color: #e2ded5;
+  color: #1c1a17;
   font-size: 12px;
   line-height: 1.8;
   margin-top: 18px;
@@ -1545,7 +1545,7 @@
 }
 .today-no-fast p {
   font-size: 12px;
-  color: #b4c6a4;
+  color: #4f554f;
   line-height: 1.8;
   margin: 20px 0 30px;
 }
@@ -1563,7 +1563,7 @@
 }
 .radio-stations {
   margin: 40px 0;
-  border-block: 1px solid #3e5035;
+  border-block: 1px solid #e2ded5;
   padding: 0 0 27px;
 }
 .radio-stations .planner-section-heading {
@@ -1575,8 +1575,8 @@
   gap: 22px;
 }
 .radio-station {
-  background: #253021;
-  border: 1px solid #495b3b;
+  background: #f1eee8;
+  border: 1px solid #e2ded5;
   border-radius: 7px;
   padding: 24px;
   min-width: 0;
@@ -1584,12 +1584,12 @@
   flex-direction: column;
 }
 .radio-mist {
-  background: #1f3029;
-  border-color: #3c5947;
+  background: #f1eee8;
+  border-color: #e2ded5;
 }
 .radio-sand {
-  background: #2d3023;
-  border-color: #50573c;
+  background: #f1eee8;
+  border-color: #e2ded5;
 }
 .radio-station-header {
   display: flex;
@@ -1605,18 +1605,18 @@
   justify-content: center;
   gap: 5px;
   height: 90px;
-  color: #bdd2a3;
+  color: #4f554f;
   margin: 16px 0;
 }
 .radio-frequency-art i {
   width: 2px;
-  background: #c0d2a3;
+  background: #eae6dd;
   opacity: 0.65;
   border-radius: 1px;
 }
 .radio-genre {
   font-size: 9px;
-  color: #b2c99e;
+  color: #4f554f;
 }
 .radio-station h3 {
   font-family: var(--display);
@@ -1626,7 +1626,7 @@
 }
 .radio-station > p {
   font-size: 11px;
-  color: #b7cba5;
+  color: #4f554f;
   line-height: 1.9;
   margin-bottom: 24px;
   min-height: 42px;
@@ -2057,7 +2057,7 @@
   }
   .weight-stats > div + div {
     border-left: 0;
-    border-top: 1px solid #435936;
+    border-top: 1px solid #e2ded5;
   }
   .weight-stats span {
     font-size: 10px;
@@ -2185,7 +2185,7 @@
     width: 100%;
     justify-content: flex-end;
     padding-top: 12px;
-    border-top: 1px solid #344b2b;
+    border-top: 1px solid #e2ded5;
   }
   .today-stat-strip > button > span {
     display: block;

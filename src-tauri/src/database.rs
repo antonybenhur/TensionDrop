@@ -1,6 +1,6 @@
 use rusqlite::{Connection, params};
 use serde_json::{Value,Map};
-pub const KEYS:&[&str]=&["songLibrary","settings","completed","entries","habits","habitLogs","supplements","essentials","fast","fastHistory","masterRoutines","routineReminders","genericReminders","dailyNotes","eyePreferred","eyeCycle","eyeRange","sound","volume","habitScope","weightUnit","weightGoal","masterSchedule","accessibility","modules","workspace","onboarding","desktop"];
+pub const KEYS:&[&str]=&["songLibrary","settings","completed","entries","habits","habitLogs","supplements","essentials","fast","fastHistory","masterRoutines","routineReminders","genericReminders","dailyNotes","eyePreferred","eyeCycle","eyeRange","sound","volume","habitScope","weightUnit","weightGoal","masterSchedule","accessibility","modules","workspace","onboarding","desktop","affirmations","supplementStack","workouts","journal","hydration","sleep"];
 pub fn migrate(db:&Connection)->Result<(),String>{
     let version:i64=db.pragma_query_value(None,"user_version",|r|r.get(0)).map_err(|e|e.to_string())?;
     if version>1{return Err("Database is from a newer TensionDrop version. No changes made.".into());}

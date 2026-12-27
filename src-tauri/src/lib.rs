@@ -97,22 +97,31 @@ fn run_scheduler(app:tauri::AppHandle){std::thread::spawn(move||{
   let routine=routines.iter().filter(|r|scheduler::eligible(r,now,day,false)).min_by_key(|r|r.next_at).cloned();
   let p_index=personal.iter().enumerate().filter(|(_,p)|p["enabled"].as_bool()==Some(true)&&p["done"].as_bool()!=Some(true)&&p["when"].as_i64().is_some_and(|v|v<=now)).min_by_key(|(_,p)|p["when"].as_i64().unwrap_or(now)).map(|(i,_)|i);
   let p_first=p_index.is_some_and(|i|routine.as_ref().is_none_or(|r|personal[i]["when"].as_i64().unwrap_or(now)<=r.next_at));
-  let (pending,key,value)=if p_first{
+  let (pending,key,value,notif_title,notif_body)=if p_first{
    let i=p_index.unwrap();let p=personal[i].clone();let due=p["when"].as_i64().unwrap_or(now);let id=p["id"].as_str().unwrap_or("personal");
+   let title=p["title"].as_str().filter(|s|!s.trim().is_empty()).unwrap_or("TensionDrop reminder").to_owned();
+   let body=p["note"].as_str().filter(|s|!s.trim().is_empty()).unwrap_or("A small nudge, right when you asked for it.").to_owned();
    personal[i]["when"]=json!(now+600000);
-   (json!({"id":scheduler::token(id,due),"kind":"personal","reminder":p}),"genericReminders",json!(personal))
+   (json!({"id":scheduler::token(id,due),"kind":"personal","reminder":p}),"genericReminders",json!(personal),title,body)
   }else if let Some(r)=routine{
-   let known=r.routine_id.starts_with("master:")||database::read(&db,"masterRoutines").as_array().is_some_and(|v|v.iter().any(|v|v["id"].as_str()==Some(&r.routine_id)));
+   let custom_name=database::read(&db,"masterRoutines").as_array().and_then(|v|v.iter().find(|v|v["id"].as_str()==Some(&r.routine_id))).and_then(|v|v["name"].as_str()).map(str::to_owned);
+   let known=r.routine_id.starts_with("master:")||custom_name.is_some();
    if !known{continue;}
+   let routine_name=custom_name.unwrap_or_else(||match r.routine_id.as_str(){
+    "master:complete"=>"The complete reset",
+    "master:meetings"=>"Between meetings",
+    "master:evening"=>"Leave the day behind",
+    _=>"Routine reset",
+   }.into());
    let pending=json!({"id":scheduler::token(&r.id,r.next_at),"kind":"routine","routineId":r.routine_id});
    for value in &mut routines{if value.id==r.id{value.next_at=scheduler::next_occurrence(&r,now,&Local).unwrap_or(now+86400000);}}
-   (pending,"routineReminders",json!(routines))
+   (pending,"routineReminders",json!(routines),routine_name,"Time for a short pause. Open TensionDrop when convenient.".into())
   }else{continue;};
   let Ok(tx)=db.transaction()else{continue;};
   if database::put_internal(&tx,"pending",&pending.to_string()).and_then(|_|database::write(&tx,key,&value)).is_err(){continue;}
   if tx.commit().is_err(){continue;}
   changed(&app,key,&value);let _=app.emit("tdrop:delivery",&pending);
-  if preferences["notifications"].as_bool()==Some(true){let _=app.notification().builder().title("A little room for you").body("A TensionDrop reminder is ready. Open TensionDrop when convenient.").show();}
+  if preferences["notifications"].as_bool()==Some(true){let _=app.notification().builder().title(notif_title).body(notif_body).show();}
  }
 });}
 
