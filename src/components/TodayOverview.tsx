@@ -176,7 +176,8 @@ export default function TodayOverview({
   const weightSpark = useMemo(() => {
     const slice = weights.slice(-10);
     if (slice.length < 2) return null;
-    const vals = slice.map((e) => displayWeight(e.weight!));
+    const toDisplay = (kg: number) => (unit === "lb" ? kg * 2.2046226218 : kg);
+    const vals = slice.map((e) => toDisplay(e.weight!));
     const min = Math.min(...vals);
     const max = Math.max(...vals);
     const range = max - min || 1;

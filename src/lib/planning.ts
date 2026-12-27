@@ -19,6 +19,7 @@ export type GenericReminder = {
   intervalMinutes?: number;
   windowStart?: string;
   windowEnd?: string;
+  days?: number[];
   enabled: boolean;
   done: boolean;
 };
@@ -76,15 +77,30 @@ export function dailyFrequencyCount(
   return Math.max(1, Math.floor(span / step) + 1);
 }
 
+function formatDaysLabel(days: number[]): string {
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  const unique = order.filter((d) => days.includes(d));
+  return unique.map((d) => dayNames[d]).join(", ");
+}
+
 export function genericRepeatLabel(r: GenericReminder): string {
   if (r.repeat === "none") return "";
-  if (r.repeat === "daily") return "daily";
-  if (r.repeat === "weekly") return "weekly";
-  const every = `every ${formatIntervalMinutes(r.intervalMinutes ?? 60)}`;
-  if (r.windowStart && r.windowEnd && r.windowStart !== r.windowEnd) {
-    return `${every} · ${formatClockLabel(r.windowStart)}–${formatClockLabel(r.windowEnd)}`;
+  const activeDays =
+    r.days && r.days.length > 0 && r.days.length < 7 ? r.days : null;
+  if (r.repeat === "daily") {
+    return activeDays ? formatDaysLabel(activeDays) : "daily";
   }
-  return `${every} · all day`;
+  if (r.repeat === "weekly") {
+    return activeDays ? formatDaysLabel(activeDays) : "weekly";
+  }
+  const every = `every ${formatIntervalMinutes(r.intervalMinutes ?? 60)}`;
+  const windowLabel =
+    r.windowStart && r.windowEnd && r.windowStart !== r.windowEnd
+      ? `${formatClockLabel(r.windowStart)}–${formatClockLabel(r.windowEnd)}`
+      : "all day";
+  return activeDays
+    ? `${every} · ${windowLabel} · ${formatDaysLabel(activeDays)}`
+    : `${every} · ${windowLabel}`;
 }
 export type FastState = { started: number | null; target: number | null };
 export type FastRecord = {
@@ -172,6 +188,8 @@ export const dateTimeInput = (at: number) => {
   return `${localDate(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 export function nextGenericTime(r: GenericReminder, now = Date.now()) {
+  const activeDays =
+    r.days && r.days.length > 0 && r.days.length < 7 ? r.days : null;
   if (r.repeat === "interval") {
     const stepMs = Math.max(1, Math.round(r.intervalMinutes ?? 60)) * 60000;
     const startMin = parseClockMinutes(r.windowStart);
@@ -183,19 +201,28 @@ export function nextGenericTime(r: GenericReminder, now = Date.now()) {
     let candidate = new Date(base + stepMs);
     candidate.setSeconds(0, 0);
 
-    if (!hasWindow) return candidate.getTime();
+    if (!hasWindow && !activeDays) return candidate.getTime();
 
-    for (let i = 0; i < 4; i++) {
-      const mins = candidate.getHours() * 60 + candidate.getMinutes();
-      if (endMin > startMin) {
-        if (mins < startMin) {
-          candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
-        } else if (mins > endMin) {
-          candidate.setDate(candidate.getDate() + 1);
+    for (let i = 0; i < 14; i++) {
+      if (hasWindow) {
+        const mins = candidate.getHours() * 60 + candidate.getMinutes();
+        if (endMin > startMin) {
+          if (mins < startMin) {
+            candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
+          } else if (mins > endMin) {
+            candidate.setDate(candidate.getDate() + 1);
+            candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
+          }
+        } else if (mins > endMin && mins < startMin) {
           candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
         }
-      } else if (mins > endMin && mins < startMin) {
-        candidate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
+      }
+      if (activeDays && !activeDays.includes(candidate.getDay())) {
+        candidate.setDate(candidate.getDate() + 1);
+        const h = hasWindow ? Math.floor(startMin / 60) : 0;
+        const m = hasWindow ? startMin % 60 : 0;
+        candidate.setHours(h, m, 0, 0);
+        continue;
       }
       if (candidate.getTime() > now) return candidate.getTime();
       candidate = new Date(candidate.getTime() + stepMs);
@@ -203,6 +230,17 @@ export function nextGenericTime(r: GenericReminder, now = Date.now()) {
     return candidate.getTime();
   }
   const next = new Date(r.when);
+  if (activeDays) {
+    let guard = 0;
+    while (
+      (next.getTime() <= now || !activeDays.includes(next.getDay())) &&
+      guard < 14
+    ) {
+      next.setDate(next.getDate() + 1);
+      guard++;
+    }
+    return next.getTime();
+  }
   const days = r.repeat === "weekly" ? 7 : 1;
   while (next.getTime() <= now) next.setDate(next.getDate() + days);
   return next.getTime();

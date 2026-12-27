@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { readStored, writeStored } from "../services/storage";
 import { SOMATIC_DURATION } from "./somatic";
 import type { EyeExerciseResult } from "./eyes";
@@ -50,13 +50,17 @@ export const defaultSettings: Settings = {
 };
 export function useStored<T>(key: string, fallback: T) {
   const [value, setValue] = useState<T>(() => readStored(key,fallback));
+  const fallbackRef = useRef(fallback);
+  useEffect(() => {
+    fallbackRef.current = fallback;
+  }, [fallback]);
   useEffect(() => {
     writeStored(key,value);
   }, [key, value]);
   useEffect(()=>{
     const update=(event:Event)=>{
       if(event instanceof CustomEvent && event.detail!==key)return;
-      const next=readStored(key,fallback);
+      const next=readStored(key,fallbackRef.current);
       setValue(previous=>JSON.stringify(previous)===JSON.stringify(next)?previous:next);
     };
     window.addEventListener("tdrop:storage-change",update);

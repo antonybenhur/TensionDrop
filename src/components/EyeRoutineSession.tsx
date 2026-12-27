@@ -172,7 +172,7 @@ export default function EyeRoutineSession({
                   </svg>
                 ) : upcoming.sketch ? (
                   <img
-                    src={`/sketches/${upcoming.sketch}.png`}
+                    src={`/sketches/${upcoming.sketch}.webp`}
                     width="220"
                     height="220"
                     alt=""

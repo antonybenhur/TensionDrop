@@ -487,7 +487,7 @@ export default function RoutineStudio({
           </button>
         </div>
         <div className="master-hero-art">
-          <img src="/sketches/breathing.png" alt="" width="360" height="340" />
+          <img src="/sketches/breathing.webp" alt="" width="360" height="340" />
           <span className="master-hero-caption">
             Small rituals. A softer day.
           </span>

@@ -258,7 +258,7 @@ export default function MasterSession({
                       </div>
                     ) : sketch ? (
                       <img
-                        src={`/sketches/${sketch}.png`}
+                        src={`/sketches/${sketch}.webp`}
                         alt=""
                         width="280"
                         height="240"
@@ -375,7 +375,7 @@ export default function MasterSession({
                         ) : (
                           sketch && (
                             <img
-                              src={`/sketches/${sketch}.png`}
+                              src={`/sketches/${sketch}.webp`}
                               alt=""
                               width="250"
                               height="250"

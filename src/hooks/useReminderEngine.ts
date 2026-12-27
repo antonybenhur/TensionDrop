@@ -9,8 +9,8 @@ export function useReminderEngine(options:Options){
  const delivery=useRef<string|null>(null);
  useEffect(()=>{
   if(!native)return;
-  void desktop.context(options.active).catch(()=>options.onError("The native scheduler could not receive session status."));
-  if(!options.active&&delivery.current){const id=delivery.current;delivery.current=null;void desktop.acknowledge(id).catch(()=>options.onError("Could not acknowledge the reminder. It remains recoverable."));}
+  void desktop.context(options.active).catch(()=>latest.current.onError("The native scheduler could not receive session status."));
+  if(!options.active&&delivery.current){const id=delivery.current;delivery.current=null;void desktop.acknowledge(id).catch(()=>latest.current.onError("Could not acknowledge the reminder. It remains recoverable."));}
  },[options.active]);
  useEffect(()=>{
   let busy=false;let lastOffset=new Date().getTimezoneOffset();

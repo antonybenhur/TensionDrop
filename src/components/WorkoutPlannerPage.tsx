@@ -258,7 +258,10 @@ export default function WorkoutPlannerPage({
   const [newCatName, setNewCatName] = useState("");
   const [newCatSwatch, setNewCatSwatch] = useState(0);
 
-  const customCategories = state.customCategories ?? [];
+  const customCategories = useMemo(
+    () => state.customCategories ?? [],
+    [state.customCategories],
+  );
   const allTypes = useMemo(
     () => [
       ...DEFAULT_TYPES,
@@ -318,6 +321,9 @@ export default function WorkoutPlannerPage({
     onReminders((list) => {
       const rest = list.filter((r) => r.id !== rid);
       if (!enabled) return rest;
+      const sortedDays = [...new Set(item.days)].sort((a, b) => a - b);
+      if (!sortedDays.length) return rest;
+      const allDays = sortedDays.length === 7;
       return [
         ...rest,
         {
@@ -325,9 +331,10 @@ export default function WorkoutPlannerPage({
           title: `${item.title} (${item.duration} min)`,
           note:
             item.note ||
-            `${slotForTime(item.time)} · ${item.days.map((d) => DAY_SHORT[d]).join(", ")}`,
-          when: nextOccurrenceForDays(item.time, item.days, Date.now()),
-          repeat: "daily",
+            `${slotForTime(item.time)} · ${sortedDays.map((d) => DAY_SHORT[d]).join(", ")}`,
+          when: nextOccurrenceForDays(item.time, sortedDays, Date.now()),
+          repeat: allDays ? "daily" : "weekly",
+          ...(allDays ? {} : { days: sortedDays }),
           enabled: true,
           done: false,
         },

@@ -78,7 +78,7 @@ export default function SketchSequence({
         >
           <img
             className="sketch-sequence-sheet"
-            src={`/sketches/${sequence.sheet}.png`}
+            src={`/sketches/${sequence.sheet}.webp`}
             alt=""
             loading="lazy"
             decoding="async"

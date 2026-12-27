@@ -35,7 +35,7 @@ export function ExerciseThumbnail({ exercise }: { exercise: EyeExercise }) {
     return (
       <img
         className="exercise-sketch"
-        src={`/sketches/${exercise.sketch}.png`}
+        src={`/sketches/${exercise.sketch}.webp`}
         alt=""
         loading="lazy"
         width="160"
@@ -163,7 +163,7 @@ export default function EyeLibrary({
         </div>
         <img
           className="eye-library-hero-sketch"
-          src="/sketches/near-far.png"
+          src="/sketches/near-far.webp"
           alt="Sage pencil sketch of a person using a thumb as a near target beside a window"
           width="290"
           height="290"

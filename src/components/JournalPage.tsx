@@ -265,18 +265,24 @@ export default function JournalPage() {
   );
 
   // Sync editor DOM only when switching entries or unlocking
+  const resolvedActiveId = activeEntry?.id;
+  const activeEntryRef = useRef(activeEntry);
+  useEffect(() => {
+    activeEntryRef.current = activeEntry;
+  }, [activeEntry]);
   useEffect(() => {
     const el = editorRef.current;
-    if (!el || isLocked || !activeEntry) return;
+    const entry = activeEntryRef.current;
+    if (!el || isLocked || !entry) return;
     if (skipSyncRef.current) {
       skipSyncRef.current = false;
       return;
     }
-    const safe = sanitizeHtml(activeEntry.html);
+    const safe = sanitizeHtml(entry.html);
     if (el.innerHTML !== safe) {
       el.innerHTML = safe;
     }
-  }, [activeEntry?.id, isLocked]);
+  }, [resolvedActiveId, isLocked]);
 
   // Close popovers on outside click
   useEffect(() => {

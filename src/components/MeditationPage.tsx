@@ -132,7 +132,9 @@ export default function MeditationPage({
   const [finished, setFinished] = useState(false);
   const [bell, setBell] = useState(true);
   const bellRef = useRef(bell);
-  bellRef.current = bell;
+  useEffect(() => {
+    bellRef.current = bell;
+  }, [bell]);
   const loggedRef = useRef(false);
 
   const selectPreset = (next: Preset) => {

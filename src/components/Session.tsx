@@ -183,7 +183,7 @@ export default function Session({
                   <div className="guided-release">
                     <img
                       className="legacy-session-sketch release-session-sketch"
-                      src="/sketches/release.png"
+                      src="/sketches/release.webp"
                       width="180"
                       height="140"
                       alt=""

@@ -208,7 +208,7 @@ export default function EyeSession({
                 {exercise.sketch ? (
                   <img
                     className="eye-session-sketch"
-                    src={`/sketches/${exercise.sketch}.png`}
+                    src={`/sketches/${exercise.sketch}.webp`}
                     alt={
                       exercise.sketch === "palming"
                         ? "Sketch showing supported elbows and cupped hands shading the eyes"

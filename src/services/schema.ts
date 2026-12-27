@@ -27,7 +27,7 @@ export const schemas: Record<string,z.ZodType> = {
   fastHistory:z.array(z.object({id:id.optional(),started:number.optional(),ended:number,hours:number.min(0),target:number.positive().nullable().optional(),note:text.optional()}).strict()).max(50000),
   masterRoutines:z.array(routineSchema).max(1000),
   routineReminders:z.array(z.object({id,routineId:id,enabled:z.boolean(),mode:z.enum(["interval","time"]),interval:number.min(1).max(10080),time:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),days,nextAt:number}).strict()).max(2000),
-  genericReminders:z.array(z.object({id,title:z.string().min(1).max(160),note:text,when:number,repeat:z.enum(["none","interval","daily","weekly"]),intervalMinutes:number.int().min(1).max(1440).optional(),windowStart:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),windowEnd:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),enabled:z.boolean(),done:z.boolean()}).strict()).max(2000),
+  genericReminders:z.array(z.object({id,title:z.string().min(1).max(160),note:text,when:number,repeat:z.enum(["none","interval","daily","weekly"]),intervalMinutes:number.int().min(1).max(1440).optional(),windowStart:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),windowEnd:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),days:days.optional(),enabled:z.boolean(),done:z.boolean()}).strict()).max(2000),
   dailyNotes:z.record(date,z.string().max(2000)),
   eyePreferred:id,eyeCycle:z.union([z.literal(8),z.literal(16),z.literal(24),z.literal(36),z.literal(48)]),eyeRange:z.union([z.literal(1),z.literal(0.7)]),
   sound:z.enum(["rain","ocean","forest"]),volume:number.min(0).max(100),

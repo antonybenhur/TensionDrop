@@ -70,7 +70,19 @@ describe("personal reminder frequency",()=>{
   it("validates both legacy and interval genericReminders",()=>{
     expect(()=>validateStored("genericReminders",[{id:"a",title:"Hi",note:"",when:now,repeat:"daily",enabled:true,done:false}])).not.toThrow();
     expect(()=>validateStored("genericReminders",[base()])).not.toThrow();
+    expect(()=>validateStored("genericReminders",[base({repeat:"weekly",days:[1,3,5]})])).not.toThrow();
+    expect(()=>validateStored("genericReminders",[base({repeat:"weekly",days:[1,1]})])).toThrow();
     expect(()=>validateStored("genericReminders",[base({intervalMinutes:0})])).toThrow();
+  });
+  it("advances weekday-scoped reminders to the next selected day",()=>{
+    // 2026-11-11 is a Wednesday (3)
+    const wed=new Date(2026,10,11,6,0).getTime();
+    const fri=new Date(nextGenericTime(base({when:wed,repeat:"weekly",days:[1,3,5]}),wed));
+    expect([fri.getDay(),fri.getDate(),fri.getHours()]).toEqual([5,13,6]);
+    const mon=new Date(nextGenericTime(base({when:fri.getTime(),repeat:"weekly",days:[1,3,5]}),fri.getTime()));
+    expect([mon.getDay(),mon.getDate(),mon.getHours()]).toEqual([1,16,6]);
+    expect(genericRepeatLabel(base({repeat:"weekly",days:[5,1,3]}))).toBe("Mon, Wed, Fri");
+    expect(genericRepeatLabel(base({repeat:"daily",days:[0,1,2,3,4,5,6]}))).toBe("daily");
   });
 });
 describe("storage schemas",()=>{

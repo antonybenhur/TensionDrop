@@ -7,7 +7,7 @@ function WorkspaceSketch() {
   return (
     <img
       className="workspace-sketch"
-      src="/sketches/workspace-woman.png"
+      src="/sketches/workspace-woman.webp"
       alt="Pencil sketch of the same woman seated at a desk, with a monitor, supported forearms, chair, and feet resting comfortably."
       width="1024"
       height="1024"

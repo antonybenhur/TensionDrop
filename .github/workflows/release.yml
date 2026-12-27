@@ -10,7 +10,72 @@ permissions:
   contents: write
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Typecheck and build frontend
+        run: npm run build
+
+  create-release:
+    needs: verify
+    runs-on: ubuntu-latest
+    outputs:
+      release_id: ${{ steps.release.outputs.release_id }}
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create or reuse single draft release
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          TAG="v${VERSION}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          EXISTING_ID=$(gh release view "$TAG" --json databaseId --jq .databaseId 2>/dev/null || true)
+          if [ -n "$EXISTING_ID" ]; then
+            echo "Reusing existing release ${TAG} (id=${EXISTING_ID})"
+            echo "release_id=${EXISTING_ID}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          cat <<'EOF' > /tmp/release-body.md
+          Local-first, intentionally AI-free wellness desktop app for Windows and macOS.
+
+          > **Unsigned build note:** Because these installers are not yet code-signed, Windows SmartScreen may show *"More info → Run anyway"* and macOS Gatekeeper may require right-clicking the app → **Open** on first launch.
+          EOF
+
+          gh release create "$TAG" \
+            --draft \
+            --title "TensionDrop ${TAG}" \
+            --notes-file /tmp/release-body.md
+
+          RELEASE_ID=$(gh release view "$TAG" --json databaseId --jq .databaseId)
+          echo "release_id=${RELEASE_ID}" >> "$GITHUB_OUTPUT"
+
   build-tauri:
+    needs: create-release
     strategy:
       fail-fast: false
       matrix:
@@ -45,20 +110,15 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Run unit tests
-        run: npm test
+      - name: Run Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
 
       - name: Build and upload Tauri release artifacts
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v__VERSION__
-          releaseName: "TensionDrop v__VERSION__"
-          releaseBody: |
-            Local-first, intentionally AI-free wellness desktop app for Windows and macOS.
-
-            > **Unsigned build note:** Because these installers are not yet code-signed, Windows SmartScreen may show *"More info → Run anyway"* and macOS Gatekeeper may require right-clicking the app → **Open** on first launch.
+          releaseId: ${{ needs.create-release.outputs.release_id }}
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}

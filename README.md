@@ -58,6 +58,7 @@ TensionDrop is a free, open-source **Tauri v2 + React + TypeScript** desktop app
 ### Themes & Comfort
 - **Light (`Sunlit Paper & Ink`)**, **Dark (`Warm Charcoal & Sage`)**, and **System** theme modes (one-click top-bar toggle + Settings selector).
 - Reduce motion, higher contrast, seated-only alternatives, interface scaling (`100%–150%`), Quiet mode, show/hide toggles for every module, system tray, and optional global Quick Reset shortcut (`Ctrl+Shift+S`).
+- **Idle and full-screen deferral** *(currently implemented on Windows; macOS/Linux use manual Presentation mode)*.
 
 ---
 
@@ -144,7 +145,7 @@ TensionDrop is a general wellness and self-tracking tool. It does **not** provid
 
 ## Assets & License
 
-- **Code:** released under the **[MIT License](LICENSE)**.
+- **Code:** released under the **[MIT License](LICENSE)**. Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Photography (`public/images/`):** bundled from [Unsplash](https://unsplash.com/) under the Unsplash License:
   - [Alpine lake](https://images.unsplash.com/photo-1470770841072-f978cf4d019e)
   - [Forest](https://images.unsplash.com/photo-1448375240586-882707db888b)

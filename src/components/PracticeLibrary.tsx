@@ -63,7 +63,7 @@ export default function PracticeLibrary({
           </div>
         </div>
         <img
-          src={`/sketches/${library.sketch}.png`}
+          src={`/sketches/${library.sketch}.webp`}
           alt=""
           width="360"
           height="340"
@@ -112,7 +112,7 @@ export default function PracticeLibrary({
                 <SketchSequence sequence={p.sequence} name={p.name} />
               ) : p.sketch ? (
                 <img
-                  src={`/sketches/${p.sketch}.png`}
+                  src={`/sketches/${p.sketch}.webp`}
                   loading="lazy"
                   alt=""
                   width="220"
@@ -212,7 +212,7 @@ export default function PracticeLibrary({
               preview.sketch && (
                 <img
                   className="practice-instructions-sketch"
-                  src={`/sketches/${preview.sketch}.png`}
+                  src={`/sketches/${preview.sketch}.webp`}
                   alt=""
                   width="220"
                   height="180"
