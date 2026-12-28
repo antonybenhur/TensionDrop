@@ -121,7 +121,9 @@ export default function SleepPage({
 }) {
   const today = localDate(new Date(now));
   const [state, setState] = useState<SleepState>(loadState);
-  const [date, setDate] = useState(today);
+  const [customDate, setCustomDate] = useState<string | null>(null);
+  const date = customDate ?? today;
+  const setDate = (next: string) => setCustomDate(next === today ? null : next);
   const [bedtime, setBedtime] = useState("23:00");
   const [wakeTime, setWakeTime] = useState("07:00");
   const [quality, setQuality] = useState(4);

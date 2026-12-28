@@ -165,7 +165,7 @@ function starterItems(): WorkoutItem[] {
 }
 
 function loadState(): WorkoutState {
-  const fallback: WorkoutState = { items: starterItems(), completed: {}, customCategories: [] };
+  const fallback: WorkoutState = { items: [], completed: {}, customCategories: [] };
   const unified = readStored<WorkoutState>("workouts", fallback);
   if (localStorage.getItem("tdrop.v1.workouts") !== null) return unified;
   try {
@@ -173,7 +173,7 @@ function loadState(): WorkoutState {
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);
     const migrated: WorkoutState = {
-      items: Array.isArray(parsed.items) ? parsed.items : starterItems(),
+      items: Array.isArray(parsed.items) ? parsed.items : [],
       completed:
         parsed.completed && typeof parsed.completed === "object"
           ? parsed.completed
@@ -614,6 +614,31 @@ export default function WorkoutPlannerPage({
           <small>Synced to Reminders</small>
         </div>
       </div>
+
+      {/* Empty state for first-time users */}
+      {state.items.length === 0 && !formOpen && (
+        <section className="wk-card" style={{ textAlign: "center", padding: "36px 24px" }}>
+          <Dumbbell size={26} style={{ opacity: 0.45, marginBottom: 10 }} />
+          <h2 style={{ fontSize: 18, marginBottom: 6 }}>No sessions planned yet</h2>
+          <p className="td-subtitle" style={{ maxWidth: 440, margin: "0 auto 18px" }}>
+            Add your own workouts, yoga, or dance routines — or preview the planner with a balanced sample week.
+          </p>
+          <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+            <button className="button primary" onClick={() => openAdd()}>
+              <Plus size={15} /> Add session
+            </button>
+            <button
+              className="button secondary"
+              onClick={() => {
+                setState((prev) => ({ ...prev, items: starterItems() }));
+                onNotify("Loaded a sample week — edit or delete anything freely.");
+              }}
+            >
+              Load sample week
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Add / Edit workout form */}
       {formOpen && (
