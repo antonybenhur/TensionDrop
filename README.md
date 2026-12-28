@@ -12,17 +12,45 @@ TensionDrop is a free, open-source **Tauri v2 + React + TypeScript** desktop app
 
 ## Screenshots
 
+### Main
 | Today (Dark) | Today (Light) |
 | --- | --- |
 | ![Today dark theme](docs/screenshots/today-dark.png) | ![Today light theme](docs/screenshots/today-light.png) |
 
-| Habits with inline heatmaps | Activity planner |
+| Routines | Habits (inline heatmaps) |
 | --- | --- |
-| ![Habits inline heatmaps](docs/screenshots/habits-dark.png) | ![Activity planner week view](docs/screenshots/activity-planner-light.png) |
+| ![Routines studio](docs/screenshots/routines-light.png) | ![Habits inline heatmaps](docs/screenshots/habits-dark.png) |
 
-| Hydration | Sleep | Personal journal |
+| Reminders | Sound |
+| --- | --- |
+| ![Reminders schedule](docs/screenshots/reminders-dark.png) | ![Soundscapes](docs/screenshots/sound-dark.png) |
+
+### Practices
+| Eye care | Somatic release | Movement |
 | --- | --- | --- |
-| ![Hydration tracker](docs/screenshots/hydration-dark.png) | ![Sleep log](docs/screenshots/sleep-dark.png) | ![Personal journal](docs/screenshots/journal-dark.png) |
+| ![Eye care library](docs/screenshots/eye-care-light.png) | ![Somatic release](docs/screenshots/somatic-light.png) | ![Seated movement](docs/screenshots/movement-light.png) |
+
+| Breathing | Meditation | Affirmations |
+| --- | --- | --- |
+| ![Guided breathing](docs/screenshots/breathing-light.png) | ![Meditation timer](docs/screenshots/meditation-dark.png) | ![Positive affirmations](docs/screenshots/affirmations-light.png) |
+
+### Journals & Planning
+| Fasting | Hydration | Sleep |
+| --- | --- | --- |
+| ![Fasting tracker](docs/screenshots/fasting-dark.png) | ![Hydration tracker](docs/screenshots/hydration-dark.png) | ![Sleep log](docs/screenshots/sleep-dark.png) |
+
+| Supplements | Activity planner | Personal journal |
+| --- | --- | --- |
+| ![Supplements tracker](docs/screenshots/supplements-light.png) | ![Activity planner week view](docs/screenshots/activity-planner-light.png) | ![Personal journal](docs/screenshots/journal-dark.png) |
+
+| Weight | Wellbeing | Insights |
+| --- | --- | --- |
+| ![Weight log](docs/screenshots/weight-dark.png) | ![Wellbeing stats](docs/screenshots/wellbeing-light.png) | ![Insights trends](docs/screenshots/insights-dark.png) |
+
+### Workspace & Settings
+| Workspace comfort | Settings & themes |
+| --- | --- |
+| ![Workspace comfort](docs/screenshots/workspace-light.png) | ![Settings and themes](docs/screenshots/settings-dark.png) |
 
 ---
 
